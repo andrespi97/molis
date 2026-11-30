@@ -23,7 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:ital,wght@0,300..700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" type="image/avif" href="assets/img/hero-720.avif" imagesrcset="assets/img/hero-720.avif 720w, assets/img/hero.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" href="assets/img/hero-720.avif" imagesrcset="assets/img/hero-720.avif 720w, assets/img/hero.avif 1080w" imagesizes="50vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" href="assets/img/gallery-a-720.avif" imagesrcset="assets/img/gallery-a-360.avif 360w, assets/img/gallery-a-540.avif 540w, assets/img/gallery-a-720.avif 720w" imagesizes="50vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>document.documentElement.classList.replace('no-js','js');</script>
   <script type="application/ld+json">
@@ -75,29 +76,51 @@
   </div>
   <main id="main">
     <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="hero__grid wrap">
-        <div class="hero__head">
-          <h1 class="hero__title">
-            <span class="line">Entra</span>
-            <span class="line">fuerte<span class="dot">.</span></span>
-            <span class="line line--outline">Sal mejor<span class="dot">.</span></span>
-          </h1>
-        </div>
-        <div class="hero__body">
-          <p class="hero__lead">WOD, fullbody, hyfit, haltero y mobility. Sesiones de 45 a 60 minutos. Compites contra tu último martes.</p>
-          <div class="hero__cta"><a class="link-arrow" href="#horarios">Ver horarios <span aria-hidden="true">↓</span></a></div>
-          <dl class="hero__stats">
-            <div><dt>Clases</dt><dd>06</dd></div><div><dt>Minutos por sesión</dt><dd>45–60</dd></div><div><dt>Coach en pista</dt><dd>01</dd></div>
-          </dl>
+    <section class="hero" aria-label="Molis 1.0 y Molis 2.0">
+      <h1 class="sr-only">Molis 1.0 y Molis 2.0: entra fuerte, sal mejor. Una promo que vale para los dos centros.</h1>
+      <div class="hero__split">
+        <article class="hero__side hero__side--box" aria-labelledby="heroBox">
+          <figure class="hero__media parallax" data-parallax="0.14">
+            <picture>
+              <source type="image/avif" srcset="assets/img/hero-720.avif 720w, assets/img/hero.avif 1080w" sizes="50vw"><source type="image/webp" srcset="assets/img/hero-720.webp 720w, assets/img/hero.webp 1080w" sizes="50vw">
+              <img src="assets/img/hero.jpg" srcset="assets/img/hero-720.jpg 720w, assets/img/hero.jpg 1080w" sizes="50vw" width="1080" height="1350" alt="Atleta de Molis 1.0 levantando una mancuerna sobre la cabeza en la pista del box" fetchpriority="high">
+            </picture>
+          </figure>
+          <div class="hero__side-body">
+            <p class="hero__kicker"><b>01</b> El box de siempre</p>
+            <h2 class="hero__name" id="heroBox">Molis<br><span>1.0</span></h2>
+            <p class="hero__desc">WOD, fullbody, hyfit, haltero y mobility. Sesiones de 45 a 60 minutos para todos los niveles.</p>
+            <a class="link-arrow hero__link" href="#clases">Ver clases <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="hero__side hero__side--gym" aria-labelledby="heroGym">
+          <figure class="hero__media parallax" data-parallax="0.2">
+            <picture>
+              <source type="image/avif" srcset="assets/img/gallery-a-360.avif 360w, assets/img/gallery-a-540.avif 540w, assets/img/gallery-a-720.avif 720w" sizes="50vw"><source type="image/webp" srcset="assets/img/gallery-a-360.webp 360w, assets/img/gallery-a-540.webp 540w, assets/img/gallery-a-720.webp 720w" sizes="50vw">
+              <img src="assets/img/gallery-a-720.jpg" srcset="assets/img/gallery-a-360.jpg 360w, assets/img/gallery-a-540.jpg 540w, assets/img/gallery-a-720.jpg 720w" sizes="50vw" width="720" height="900" alt="Socio de Molis 2.0 entrenando con barra en la zona de fuerza" fetchpriority="high">
+            </picture>
+          </figure>
+          <div class="hero__side-body">
+            <p class="hero__kicker"><b>02</b> El nuevo espacio</p>
+            <h2 class="hero__name" id="heroGym">Molis<br><span>2.0</span></h2>
+            <p class="hero__desc">Fuerza, musculación y entrenamiento libre. El complemento perfecto para tus clases.</p>
+            <a class="link-arrow hero__link" href="#precios">Ver tarifas <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <div class="hero__seam" aria-hidden="true"></div>
+        <aside class="hero__ticket" aria-label="Promoción para los dos centros">
+          <span class="hero__ticket-kicker">Promo</span>
+          <p class="hero__ticket-title">Vale para<br>los dos</p>
+          <p class="hero__ticket-sides"><span>1.0</span><b>&amp;</b><span>2.0</span></p>
+          <a class="btn btn--accent btn--sm hero__ticket-cta" href="#precios">Ver la promo <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+      <div class="hero__baseline">
+        <div class="wrap hero__baseline-inner">
+          <p class="hero__tagline">Entra fuerte. <em>Sal mejor.</em></p>
+          <p class="hero__baseline-promo">La promo vale para los dos · 1.0 &amp; 2.0</p>
         </div>
       </div>
-      <figure class="hero__media parallax" data-parallax="0.16">
-        <picture>
-          <source type="image/avif" srcset="assets/img/hero-720.avif 720w, assets/img/hero.avif 1080w" sizes="100vw"><source type="image/webp" srcset="assets/img/hero-720.webp 720w, assets/img/hero.webp 1080w" sizes="100vw">
-          <img src="assets/img/hero.jpg" srcset="assets/img/hero-720.jpg 720w, assets/img/hero.jpg 1080w" sizes="100vw" width="1080" height="1350" alt="Atleta de Molis Box levantando una mancuerna sobre la cabeza en la pista del box" fetchpriority="high">
-        </picture>
-      </figure>
       <div class="marquee" aria-hidden="true">
         <div class="marquee__track">
           <span>WOD <b>✦</b> Fullbody <b>✦</b> Hyfit <b>✦</b> Haltero <b>✦</b> Mobility <b>✦</b> Personales <b>✦</b> Open Box <b>✦</b> Molis Family <b>✦</b></span>
