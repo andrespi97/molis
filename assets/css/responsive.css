@@ -38,15 +38,6 @@
   }
   .hero__desc { margin-top: 10px; font-size: 15px; line-height: 1.45; }
   .hero__link { margin-top: 14px; }
-  .hero__ticket {
-    top: 30%;
-    width: clamp(200px, 16vw, 250px);
-    padding: 16px;
-    padding-top: 22px;
-  }
-  .hero__ticket-title { font-size: 1.35rem; }
-  .hero__ticket-sides { margin-top: 10px; padding-block: 8px; }
-  .hero__ticket-cta { margin-top: 10px; padding: 10px 12px; }
   .hero__baseline-inner { padding-block: 12px; }
   .hero__tagline { font-size: clamp(1.3rem, 2vw, 1.9rem); }
 }
@@ -61,15 +52,6 @@
   .hero__name { font-size: clamp(2.6rem, 8.5vw, 4.4rem); }
   .hero__kicker { gap: 6px; font-size: 9.5px; letter-spacing: 0.12em; }
   .hero__link { margin-top: 14px; font-size: 10px; }
-  .hero__ticket {
-    top: 32%;
-    width: clamp(168px, 22vw, 210px);
-    padding: 14px;
-    padding-top: 20px;
-  }
-  .hero__ticket-title { font-size: clamp(1.1rem, 2.6vw, 1.4rem); }
-  .hero__ticket-sides { margin-top: 10px; padding-block: 8px; font-size: 9px; }
-  .hero__ticket-cta { margin-top: 10px; padding: 10px 12px; font-size: 9px; }
   .hero__baseline-inner { padding-block: 12px; }
 
   .marquee { height: 48px; }
@@ -113,17 +95,6 @@
   }
   .class-row { padding-right: 70px; }
   .class-row:hover { padding-left: 16px; padding-right: 70px; }
-
-  .schedule__top { grid-template-columns: 1fr; gap: 22px; }
-  .schedule__intro { justify-self: start; }
-  .schedule__zone { display: none; }
-  .schedule__bar { overflow: hidden; }
-  .slot { grid-template-columns: 66px minmax(0, 1fr) auto; gap: 12px; padding: 14px 6px; }
-  .slot__meta { display: none; }
-  .slot__cta { min-height: 44px; padding: 0 0 0 12px; font-size: 12px; opacity: 1; }
-  .slot__cta:hover, .slot__cta:focus-visible { transform: none; }
-  .slot__cta span { display: none; }
-  .schedule__foot { flex-direction: column; align-items: flex-start; gap: 16px; }
 
   .pricing__top { grid-template-columns: 1fr; gap: 20px; }
   .pricing__intro { justify-self: start; }
@@ -212,10 +183,6 @@
   .hero__desc { display: none; }
   .hero__kicker { font-size: 8.5px; letter-spacing: 0.08em; }
   .hero__link { font-size: 9px; letter-spacing: 0.08em; gap: 6px; }
-  .hero__ticket { top: 30%; width: 160px; padding: 12px; padding-top: 18px; }
-  .hero__ticket-title { font-size: 1.05rem; }
-  .hero__ticket-sides { gap: 8px; margin-top: 8px; padding-block: 7px; font-size: 8px; }
-  .hero__ticket-cta { margin-top: 8px; padding: 9px 10px; font-size: 8.5px; }
   .hero__tagline { font-size: clamp(1.4rem, 6.2vw, 1.9rem); white-space: normal; }
 
   .manifesto__main,
@@ -236,13 +203,6 @@
   .class-row__meta { grid-area: meta; display: block; font-size: 10px; }
   .class-row__arrow { grid-area: arrow; }
   .classes__foot { flex-direction: column; align-items: flex-start; gap: 14px; }
-
-  .days { width: 100%; }
-  .day { padding: 12px 0; flex: 1; font-size: 11px; }
-  .slot { grid-template-columns: 58px minmax(0, 1fr) 18px; gap: 10px; }
-  .slot__time { font-size: 14px; }
-  .slot__class { padding: 5px 7px; }
-  .slot__class b { font-size: 1.15rem; }
 
   .plans { grid-template-columns: 1fr; }
   .plans .plan--featured { order: -1; }
@@ -278,7 +238,6 @@
   .hero__kicker { display: none; }
   .hero__name { margin-top: 0; font-size: clamp(1.7rem, 5.6vw, 2.6rem); }
   .hero__link { margin-top: 10px; font-size: 9px; }
-  .hero__ticket { display: none; }
   .hero__baseline-inner { justify-content: space-between; gap: 12px; padding-block: 10px; }
   .hero__tagline { font-size: clamp(1rem, 2.4vw, 1.4rem); white-space: nowrap; }
   .hero__baseline-promo { display: block; font-size: 9px; }
@@ -294,6 +253,5 @@
   }
   html.js .reveal { opacity: 1; transform: none; }
   .marquee__track { animation: none; }
-  .slot { animation: none; }
   .parallax img { transform: none !important; }
 }

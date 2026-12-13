@@ -1,0 +1,451 @@
+{
+  "centro": "Molis 2.0",
+  "provisional": true,
+  "nota": "[PENDIENTE] Horario de ejemplo hasta tener el definitivo.",
+  "dias": [
+    {
+      "dia": "Lunes",
+      "franjas": [
+        {
+          "hora": "07:30",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "09:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "10:30",
+          "clases": [
+            {
+              "nombre": "Cross",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "17:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "18:00",
+          "clases": [
+            {
+              "nombre": "Cross",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "19:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            },
+            {
+              "nombre": "Jiu-jitsu",
+              "duracion": "90'"
+            }
+          ]
+        },
+        {
+          "hora": "20:00",
+          "clases": [
+            {
+              "nombre": "Cross",
+              "duracion": "60'"
+            },
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "21:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dia": "Martes",
+      "franjas": [
+        {
+          "hora": "07:30",
+          "clases": [
+            {
+              "nombre": "Cross",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "09:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "10:30",
+          "clases": [
+            {
+              "nombre": "Mobility",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "17:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "18:00",
+          "clases": [
+            {
+              "nombre": "Cross",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "19:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            },
+            {
+              "nombre": "Jiu-jitsu",
+              "duracion": "90'"
+            }
+          ]
+        },
+        {
+          "hora": "20:00",
+          "clases": [
+            {
+              "nombre": "Cross",
+              "duracion": "60'"
+            },
+            {
+              "nombre": "Mobility",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "21:00",
+          "clases": [
+            {
+              "nombre": "Jiu-jitsu",
+              "duracion": "90'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dia": "Miércoles",
+      "franjas": [
+        {
+          "hora": "07:30",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "09:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "10:30",
+          "clases": [
+            {
+              "nombre": "Cross",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "17:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "18:00",
+          "clases": [
+            {
+              "nombre": "Cross",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "19:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            },
+            {
+              "nombre": "Jiu-jitsu",
+              "duracion": "90'"
+            }
+          ]
+        },
+        {
+          "hora": "20:00",
+          "clases": [
+            {
+              "nombre": "Cross",
+              "duracion": "60'"
+            },
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "21:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dia": "Jueves",
+      "franjas": [
+        {
+          "hora": "07:30",
+          "clases": [
+            {
+              "nombre": "Cross",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "09:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "10:30",
+          "clases": [
+            {
+              "nombre": "Mobility",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "17:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "18:00",
+          "clases": [
+            {
+              "nombre": "Cross",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "19:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            },
+            {
+              "nombre": "Jiu-jitsu",
+              "duracion": "90'"
+            }
+          ]
+        },
+        {
+          "hora": "20:00",
+          "clases": [
+            {
+              "nombre": "Cross",
+              "duracion": "60'"
+            },
+            {
+              "nombre": "Mobility",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "21:00",
+          "clases": [
+            {
+              "nombre": "Jiu-jitsu",
+              "duracion": "90'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dia": "Viernes",
+      "franjas": [
+        {
+          "hora": "07:30",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "09:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "10:30",
+          "clases": [
+            {
+              "nombre": "Cross",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "17:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "18:00",
+          "clases": [
+            {
+              "nombre": "Cross",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "19:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            },
+            {
+              "nombre": "Jiu-jitsu",
+              "duracion": "90'"
+            }
+          ]
+        },
+        {
+          "hora": "20:00",
+          "clases": [
+            {
+              "nombre": "Cross",
+              "duracion": "60'"
+            },
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dia": "Sábado",
+      "franjas": [
+        {
+          "hora": "10:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            },
+            {
+              "nombre": "Open Box",
+              "duracion": "10–12",
+              "abierta": true
+            }
+          ]
+        },
+        {
+          "hora": "11:00",
+          "clases": [
+            {
+              "nombre": "Jiu-jitsu",
+              "duracion": "90'"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "centro": "Molis 1.0",
+  "planes": [
+    { "nombre": "5 sesiones", "lema": "A tu ritmo", "precio": "40", "periodo": "/ mes",
+      "incluye": ["5 clases al mes", "Reserva de clases en la app", "+10 €/mes con Molis Gym"] },
+    { "nombre": "9 sesiones", "lema": "El equilibrio", "precio": "50", "periodo": "/ mes",
+      "incluye": ["9 clases al mes", "Reserva de clases en la app", "+10 €/mes con Molis Gym"] },
+    { "nombre": "14 + 2", "lema": "Para los constantes", "precio": "60", "periodo": "/ mes",
+      "incluye": ["14 clases al mes", "2 Open Box incluidos", "+10 €/mes con Molis Gym"] },
+    { "nombre": "Ilimitada", "lema": "Todo el box", "precio": "70", "periodo": "/ mes", "destacado": "Más popular",
+      "incluye": ["Clases ilimitadas", "Open Box incluido", "Reserva de clases en la app", "+10 €/mes con Molis Gym"] }
+  ],
+  "extras": [
+    { "nombre": "Bono 1 sesión", "precio": "8 €" },
+    { "nombre": "Molis Method", "precio": "85 €/mes" },
+    { "nombre": "Molis Gym", "precio": "+10 €/mes" }
+  ],
+  "nota": "Cuotas mensuales · consulta condiciones en el box."
+}

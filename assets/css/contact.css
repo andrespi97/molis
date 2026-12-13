@@ -77,3 +77,7 @@
   letter-spacing: 0.04em;
   color: #979186;
 }
+
+@media (max-width: 640px) {
+  .contact__info a { display: inline-flex; align-items: center; min-height: 44px; }
+}

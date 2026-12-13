@@ -1,0 +1,184 @@
+/* ---------- Página de centro (Molis 2.0) ----------
+   Enlace al otro centro, datos pendientes, el centro en cifras, zonas
+   y banda final de clase gratis. */
+
+/* Logo geométrico de Molis 2.0: sin recorte circular (las orejas llegan a las esquinas).
+   Sobre fondo oscuro va en una placa hueso, porque el trazo del jabalí es negro. */
+.logo__mark--geo { border-radius: 0; object-fit: contain; }
+.logo--footer .logo__mark--geo { padding: 5px; background: var(--bone); border-radius: 10px; }
+
+/* Enlace al otro centro en el nav */
+.nav__sister {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.25s var(--ease);
+}
+.nav__sister span { transition: transform 0.3s var(--ease); }
+.nav__sister:hover { color: var(--accent-ink); }
+.nav__sister:hover span { transform: translate(2px, -2px); }
+.nav--hero:not(.is-stuck) .nav__sister { color: #cdc7ba; }
+.nav--hero:not(.is-stuck) .nav__sister:hover { color: var(--accent); }
+body.menu-open .nav__sister { opacity: 0; pointer-events: none; }
+.menu__sister { font-family: var(--font-mono); color: var(--accent); }
+
+/* Dato pendiente de confirmar: subrayado discontinuo para verlo a simple vista */
+[data-pending] {
+  text-decoration: underline dashed var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+
+/* El centro en cifras */
+.centro { background: var(--bone); }
+.centro__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  align-items: stretch;
+}
+.centro__copy { grid-column: 1 / 7; display: flex; flex-direction: column; }
+.centro .display em { color: var(--accent-ink); }
+.centro__lead {
+  max-width: 44ch;
+  margin-top: clamp(18px, 2.4vw, 28px);
+  font-size: 17px;
+  line-height: 1.6;
+  color: #45413a;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: clamp(26px, 3.4vw, 44px) 0 clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--ink);
+}
+.stats > div {
+  padding: 18px 16px 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.stats > div:nth-child(odd) { border-right: 1px solid var(--line); }
+.stats > div:nth-child(even) { padding-left: 20px; }
+.stats dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.stats dd {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4.4vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.stats dd small { margin-left: 6px; font-size: 0.42em; letter-spacing: 0; }
+.centro__copy .btn { align-self: flex-start; margin-top: auto; }
+.centro__media {
+  grid-column: 8 / 13;
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.centro__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+.centro__media:hover img { transform: scale(1.025); }
+
+/* Zonas: reutiliza el listado de clases sobre fondo oscuro */
+.zones { background: var(--ink); color: var(--bone); --muted: #979186; --line: var(--line-light); }
+.zones .classes__preview { background: var(--ink-soft); }
+.zones .class-row:hover,
+.zones .class-row:focus-visible { background: var(--bone); color: var(--ink); }
+.zones .class-row:hover .class-row__meta,
+.zones .class-row:focus-visible .class-row__meta { color: var(--muted); }
+.zones .classes__intro p {
+  max-width: 44ch;
+  margin-top: 16px;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: #b9b3a7;
+}
+
+/* Ubicación: tarjeta de clase gratis */
+.contact__free {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 6.4vw, 6rem);
+  line-height: 0.85;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.contact__card .btn { width: 100%; justify-content: space-between; margin-top: 26px; }
+
+/* Banda final */
+.cta-band {
+  background: var(--accent);
+  color: var(--ink);
+  padding-block: clamp(64px, 8vw, 120px);
+}
+.cta-band__inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.cta-band h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 8vw, 8.4rem);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.cta-band .btn { flex: none; }
+.cta-band .btn:hover { background: var(--bone); border-color: var(--bone); color: var(--ink); }
+
+/* Escritorio: cada sección del centro ocupa una pantalla */
+@media (min-width: 901px) {
+  .page-centro :is(.centro, .zones, .schedule, .pricing, .contact) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - var(--nav-h));
+  }
+}
+
+@media (max-width: 900px) {
+  .nav__sister { display: none; }
+  /* Zonas en móvil: miniatura grande en cada fila (no hay foto de vista previa) */
+  .zones .classes__list > li::after {
+    display: block;
+    top: 50%;
+    right: 8px;
+    width: 96px;
+    height: 72px;
+    transform: translateY(-50%);
+    opacity: 1;
+  }
+  .zones .class-row,
+  .zones .class-row:hover { padding-right: 116px; }
+  .zones .class-row__arrow { display: none; }
+  .centro__grid { display: block; }
+  .centro__media { min-height: 0; height: clamp(320px, 56svh, 520px); margin-top: 36px; }
+  .cta-band__inner { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .stats dd { font-size: clamp(2.2rem, 11vw, 3rem); }
+  .centro__copy .btn,
+  .cta-band .btn { width: 100%; justify-content: space-between; }
+}

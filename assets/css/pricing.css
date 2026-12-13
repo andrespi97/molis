@@ -69,6 +69,7 @@
   line-height: 0.85;
 }
 .price span { font-size: clamp(3.3rem, 4.8vw, 4.7rem); letter-spacing: -0.015em; }
+.price span i { font-style: normal; font-size: 0.5em; letter-spacing: 0; }
 .price sup { font-size: 1.25rem; align-self: flex-start; margin-top: 0.3em; }
 .price small {
   font-family: var(--font-mono);
@@ -88,6 +89,8 @@
   color: #c6c0b4;
 }
 .plan--featured ul { color: #3f3b35; }
+.plan--featured .plan__head p,
+.plan--featured .price small { color: #4f4a42; }
 .plan li { position: relative; padding-left: 18px; }
 .plan li::before {
   content: "+";
@@ -124,6 +127,15 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
+}
+.extras span small {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #b9b3a7;
 }
 .extras strong { font-family: var(--font-display); font-size: 20px; font-weight: 400; line-height: 1; }
 .pricing__note {

@@ -50,7 +50,6 @@
 .footer__col p + p { margin-top: 12px; }
 
 .footer__word {
-  margin-left: -0.03em;
   font-family: var(--font-display);
   font-size: min(23vw, 22rem);
   line-height: 0.82;
@@ -109,3 +108,9 @@
 }
 .mobile-cta__main { flex: 1; background: var(--accent); color: var(--ink); }
 .mobile-cta__call { flex: none; padding-inline: 18px; border: 1px solid var(--line-light); color: var(--bone); }
+
+@media (max-width: 640px) {
+  .footer__col a,
+  .footer__social a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer__col a { line-height: 1.2; }
+}

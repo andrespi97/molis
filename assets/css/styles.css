@@ -5,7 +5,8 @@
 
 @import url("base.css");        /* tokens, reset, tipografía, botones */
 @import url("nav.css");         /* navegación, menú móvil y parallax */
-@import url("hero.css");        /* hero y marquesina */
+@import url("hero.css");        /* hero y marquesina (Molis 1.0) */
+@import url("hero-2.css");      /* hero con vídeo (Molis 2.0) */
 @import url("manifesto.css");   /* manifiesto */
 @import url("classes.css");     /* clases */
 @import url("schedule.css");    /* horarios */
@@ -13,7 +14,9 @@
 @import url("band.css");        /* banda a sangre */
 @import url("live.css");        /* reels y galería */
 @import url("contact.css");     /* contacto */
+@import url("center.css");      /* página de centro: cifras, zonas, banda final */
 @import url("footer.css");      /* footer y CTA móvil */
 @import url("legal.css");       /* páginas legales */
 @import url("motion.css");      /* reveals */
 @import url("responsive.css");  /* media queries y motion reducido */
+@import url("frost.css");       /* tarjetas esmeriladas (Molis 2.0) */
