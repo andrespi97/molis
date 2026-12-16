@@ -43,9 +43,13 @@
 }
 
 @media (max-width: 900px) {
+  .nav__inner {
+    display: flex;
+    justify-content: space-between;
+  }
   .nav__links { display: none; }
   .burger { display: block; }
-  .nav__actions { gap: 10px; }
+  .nav__actions { gap: 10px; justify-self: unset; }
 
   .hero { min-height: 100svh; }
   .hero__side { padding: 16px 18px 24px; }

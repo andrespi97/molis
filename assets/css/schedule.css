@@ -10,6 +10,8 @@
   --c-mobility: #0d7c86;
   --c-haltero: #b07d00;
   --c-jiu-jitsu: #1d1c1a;
+  --c-cross-training: #e2531c;
+  --c-brazilian-jiu-jitsu: #1d1c1a;
   --c-open-box: #6f695f;
 }
 .schedule__top {
@@ -39,6 +41,8 @@
 .tt-chip--mobility { --c: var(--c-mobility); }
 .tt-chip--haltero { --c: var(--c-haltero); }
 .tt-chip--jiu-jitsu { --c: var(--c-jiu-jitsu); }
+.tt-chip--cross-training { --c: var(--c-cross-training); }
+.tt-chip--brazilian-jiu-jitsu { --c: var(--c-brazilian-jiu-jitsu); }
 .tt-chip--open-box { --c: var(--c-open-box); }
 
 /* Leyenda */
@@ -162,7 +166,7 @@
   color: var(--ink);
   transition: background-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.15s var(--ease);
 }
-.tt-tab:active { transform: scale(0.97); }
+.tt-tab:active { transform: scale(0.96); }
 .tt-tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--bone); }
 .tt-tab i {
   position: absolute;
@@ -187,6 +191,53 @@
 .tt-error { padding: 24px 0; font-size: 15px; color: var(--muted); }
 
 .tt-matrix .tt-chip { overflow: hidden; }
+.tt-matrix .tt-chip b { white-space: normal; overflow-wrap: anywhere; }
+
+/* Línea de «ahora» (schedule-now.js) */
+.tt-matrix tr.is-today td { position: relative; }
+.tt-now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--x, 0) * 100%);
+  z-index: 1;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+.tt-now i,
+.tt-now-row::before {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: nowPulse 2s var(--ease) infinite;
+}
+.tt-now i { position: absolute; top: -4px; left: -3.5px; }
+@keyframes nowPulse {
+  0% { box-shadow: 0 0 0 0 rgba(240, 90, 34, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 9px rgba(240, 90, 34, 0); }
+}
+.tt-matrix td.is-past .tt-chip,
+.tt-day li.is-past { opacity: 0.42; }
+.tt-day .tt-now-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.tt-now-row::before { content: ""; flex: none; }
+.tt-now-row::after { content: ""; flex: 1; height: 2px; background: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .tt-now i, .tt-now-row::before { animation: none; }
+}
 /* Portátiles estrechos: sin duración en la matriz para que el nombre quepa */
 @media (max-width: 1279px) {
   .tt-matrix .tt-chip em { display: none; }

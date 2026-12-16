@@ -2,7 +2,7 @@
 
 Web de **Molis Box**, con dos centros en Mos (Pontevedra). HTML, CSS y JavaScript estáticos: sin framework, sin build y sin dependencias de npm.
 
-- **`/` → Molis 2.0**, el nuevo centro (Hyfit, cross, jiu-jitsu, cafetería). Es la home y la que se promociona.
+- **`/` → Molis 2.0**, el nuevo centro (Hyfit, cross training, Brazilian jiu-jitsu, cafetería). Es la home y la que se promociona.
 - **`/molis-1/` → Molis 1.0**, el box de siempre en Camiño Santiaguiño, Guizán. Se enlaza desde el nav («Molis 1.0»).
 
 ```
@@ -83,7 +83,7 @@ Commons) y solo sirven para ver cómo queda. Lo que hay que pedir a los fotógra
 2. **Plano general de la nave vacía** desde una esquina alta, para enseñar los m².
 3. **Una foto por zona**: box, zona Hyfit, tatami, cafetería, vestuarios, recepción.
 4. **Fachada y acceso**, de día y de noche, con el rótulo.
-5. **Jiu-jitsu en acción** (2–3 fotos) y detalle del tatami.
+5. **Brazilian jiu-jitsu en acción** (2–3 fotos) y detalle del tatami.
 6. **Cafetería con gente**: ambiente y producto.
 7. **Retratos de coaches**: mismo fondo y encuadre para todos.
 8. **Detalles**: barras, discos con logo, pizarra del WOD.

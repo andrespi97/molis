@@ -13,6 +13,6 @@
   "extras": [
     { "nombre": "Clase de prueba", "detalle": "Tu primera clase en Molis 2.0", "precio": "Gratis" },
     { "nombre": "Clase extra", "detalle": "Para socios, una vez agotadas tus clases", "precio": "8,90 €" },
-    { "nombre": "Drop-in", "detalle": "Para clientes externos", "precio": "14,90 €" }
+    { "nombre": "Drop-in", "detalle": "Para clientes externos", "precio": "12 €" }
   ]
 }

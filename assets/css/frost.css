@@ -98,6 +98,37 @@
 }
 .page-centro .contact__card-note { color: #c9c3b7; border-color: var(--frost-edge); }
 
+/* Parallax del fondo de tarifas: al moverse la foto, cambia lo que se ve a través
+   del cristal. La foto se amplía lo justo para que el desplazamiento no deje bordes. */
+.frost-section .frost-bg.parallax img { transform: translate3d(0, var(--parallax-y), 0) scale(1.15); }
+
+/* Nav: cristal claro sobre la página y cristal oscuro mientras está sobre el hero */
+.page-centro .nav.is-stuck {
+  background: rgba(242, 239, 232, 0.74);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+.page-centro .nav.is-stuck.is-on-dark {
+  background: rgba(11, 11, 11, 0.36);
+  border-bottom-color: var(--frost-edge);
+  color: var(--bone);
+}
+.page-centro .nav.is-stuck.is-on-dark .nav__links a { color: var(--bone); }
+.page-centro .nav.is-stuck.is-on-dark .logo__tag { color: #cdc7ba; border-color: var(--line-light); }
+.page-centro .nav.is-stuck.is-on-dark .nav__sister { color: #cdc7ba; }
+.page-centro .nav.is-stuck.is-on-dark .nav__sister:hover { color: var(--accent); }
+.page-centro .nav.is-stuck.is-on-dark .burger { border-color: var(--line-light); }
+.page-centro .nav.is-stuck.is-on-dark .nav__cta { --btn-bg: var(--bone); --btn-fg: var(--ink); border-color: var(--bone); }
+.page-centro .nav.is-stuck.is-on-dark .nav__cta:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+
+/* Barra fija de móvil en cristal oscuro */
+.page-centro .mobile-cta {
+  background: rgba(11, 11, 11, 0.5);
+  border-top-color: var(--frost-edge);
+  -webkit-backdrop-filter: var(--frost-blur);
+  backdrop-filter: var(--frost-blur);
+}
+
 /* Sin soporte de backdrop-filter: tarjetas casi opacas para que el texto se lea */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .page-centro .hero2__where,
@@ -105,9 +136,14 @@
   .page-centro .extras,
   .page-centro .contact__card { background: rgba(11, 11, 11, 0.88); }
   .page-centro .plan--featured { background: rgba(242, 239, 232, 0.96); }
+  .page-centro .nav.is-stuck { background: rgba(242, 239, 232, 0.95); }
+  .page-centro .nav.is-stuck.is-on-dark,
+  .page-centro .mobile-cta { background: rgba(11, 11, 11, 0.9); }
 }
 
 @media (max-width: 900px) {
+  /* En móvil, sin parallax en el fondo: con el frost encima puede ir a tirones */
+  .frost-section .frost-bg.parallax img { transform: none; will-change: auto; }
   .contact__visual { grid-column: 1 / -1; max-width: 620px; margin-top: 40px; }
   .page-centro .contact__visual .contact__card { margin-top: 0; max-width: none; }
 }

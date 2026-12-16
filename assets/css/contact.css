@@ -6,7 +6,7 @@
   row-gap: 48px;
   align-items: start;
 }
-.contact__copy { grid-column: 1 / 7; }
+.contact__copy { grid-column: 1 / -1; max-width: 52rem; }
 .contact__lead {
   margin-top: 24px;
   max-width: 40ch;

@@ -20,7 +20,8 @@ export function initReveals() {
 }
 
 export function initScrollSpy() {
-  const navLinks = $$(".nav__links a");
+  // Solo anclas #sección: enlaces a otra página (p. ej. molis-1/) no son selectores válidos.
+  const navLinks = $$(".nav__links a").filter((link) => (link.getAttribute("href") || "").startsWith("#"));
   const sections = navLinks
     .map((link) => $(link.getAttribute("href")))
     .filter(Boolean);

@@ -39,12 +39,12 @@ body.menu-open .nav__sister { opacity: 0; pointer-events: none; }
 /* El centro en cifras */
 .centro { background: var(--bone); }
 .centro__grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(16px, 2vw, 32px);
-  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(28px, 4vw, 48px);
 }
-.centro__copy { grid-column: 1 / 7; display: flex; flex-direction: column; }
+.centro__copy { max-width: 46rem; }
 .centro .display em { color: var(--accent-ink); }
 .centro__lead {
   max-width: 44ch;
@@ -55,16 +55,17 @@ body.menu-open .nav__sister { opacity: 0; pointer-events: none; }
 }
 .stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: clamp(26px, 3.4vw, 44px) 0 clamp(24px, 3vw, 36px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
   border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
 }
 .stats > div {
-  padding: 18px 16px 18px 0;
-  border-bottom: 1px solid var(--line);
+  padding: clamp(18px, 2.4vw, 28px) clamp(12px, 1.6vw, 24px);
+  border-right: 1px solid var(--line);
 }
-.stats > div:nth-child(odd) { border-right: 1px solid var(--line); }
-.stats > div:nth-child(even) { padding-left: 20px; }
+.stats > div:first-child { padding-left: 0; }
+.stats > div:last-child { border-right: 0; padding-right: 0; }
 .stats dt {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -75,32 +76,33 @@ body.menu-open .nav__sister { opacity: 0; pointer-events: none; }
 .stats dd {
   margin-top: 14px;
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 4.4vw, 4.2rem);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
   line-height: 1;
   letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
 }
 .stats dd small { margin-left: 6px; font-size: 0.42em; letter-spacing: 0; }
-.centro__copy .btn { align-self: flex-start; margin-top: auto; }
-.centro__media {
-  grid-column: 8 / 13;
-  position: relative;
-  min-height: 520px;
-  overflow: hidden;
-  background: var(--paper);
-}
-.centro__media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.9s var(--ease-out);
-}
-.centro__media:hover img { transform: scale(1.025); }
 
 /* Zonas: reutiliza el listado de clases sobre fondo oscuro */
 .zones { background: var(--ink); color: var(--bone); --muted: #979186; --line: var(--line-light); }
-.zones .classes__preview { background: var(--ink-soft); }
+/* La foto de la zona cubre la mitad izquierda de la sección y se desvanece hacia el listado (escritorio) */
+@media (min-width: 901px) {
+  .zones { position: relative; overflow: hidden; isolation: isolate; }
+  .zones .classes__grid { position: static; }
+  .zones .classes__preview {
+    position: absolute; inset: 0 auto 0 0; z-index: -1;
+    width: 62%; height: auto;
+    background: var(--ink-soft);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 45%, rgba(0, 0, 0, 0.55) 75%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 45%, rgba(0, 0, 0, 0.55) 75%, transparent 100%);
+  }
+  .zones .classes__preview::after {
+    background:
+      linear-gradient(90deg, rgba(11, 11, 11, 0.5) 0%, rgba(11, 11, 11, 0.2) 60%, transparent 100%),
+      linear-gradient(180deg, rgba(11, 11, 11, 0.35), transparent 30%, transparent 70%, rgba(11, 11, 11, 0.5));
+  }
+  .zones .classes__preview-label { left: clamp(20px, 4vw, 56px); bottom: 20px; }
+}
 .zones .class-row:hover,
 .zones .class-row:focus-visible { background: var(--bone); color: var(--ink); }
 .zones .class-row:hover .class-row__meta,
@@ -148,13 +150,20 @@ body.menu-open .nav__sister { opacity: 0; pointer-events: none; }
 .cta-band .btn { flex: none; }
 .cta-band .btn:hover { background: var(--bone); border-color: var(--bone); color: var(--ink); }
 
-/* Escritorio: cada sección del centro ocupa una pantalla */
+/* Escritorio: cada sección = 1 pantalla exacta.
+   El nav va superpuesto: no se resta de la altura ni se reserva con scroll-margin;
+   el padding-top deja el contenido bajo la barra. Al ir a #sección, el top
+   de la sección alinea con el viewport y llena justo 100svh. */
 @media (min-width: 901px) {
-  .page-centro :is(.centro, .zones, .schedule, .pricing, .contact) {
+  .page-centro :is(.centro, .zones, .coaches, .schedule, .pricing, .contact) {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: calc(100svh - var(--nav-h));
+    box-sizing: border-box;
+    min-height: 100svh;
+    padding-top: calc(var(--nav-h) + clamp(20px, 2.5vw, 36px));
+    padding-bottom: clamp(20px, 2.5vw, 36px);
+    scroll-margin-top: 0;
   }
 }
 
@@ -173,12 +182,21 @@ body.menu-open .nav__sister { opacity: 0; pointer-events: none; }
   .zones .class-row,
   .zones .class-row:hover { padding-right: 116px; }
   .zones .class-row__arrow { display: none; }
-  .centro__grid { display: block; }
-  .centro__media { min-height: 0; height: clamp(320px, 56svh, 520px); margin-top: 36px; }
   .cta-band__inner { flex-direction: column; align-items: flex-start; }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stats > div {
+    padding: 18px 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .stats > div:nth-child(odd) { border-right: 1px solid var(--line); padding-left: 0; }
+  .stats > div:nth-child(even) { padding-right: 0; }
+  .stats > div:nth-last-child(-n + 2) { border-bottom: 0; }
 }
 @media (max-width: 640px) {
   .stats dd { font-size: clamp(2.2rem, 11vw, 3rem); }
-  .centro__copy .btn,
+  .centro .btn,
   .cta-band .btn { width: 100%; justify-content: space-between; }
 }

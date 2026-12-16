@@ -13,6 +13,8 @@ import { initTrial } from "./trial.js";
 import { initParallax } from "./parallax.js";
 import { initVideo } from "./video.js";
 import { initHeroVideo } from "./hero-video.js";
+import { initTicker } from "./ticker.js";
+import { initCounters } from "./counters.js";
 import { initYear } from "./year.js";
 
 initNav();
@@ -25,4 +27,6 @@ initTrial();
 initParallax();
 initVideo();
 initHeroVideo();
+initTicker();
+initCounters();
 initYear();

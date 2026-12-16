@@ -16,7 +16,7 @@
 
   --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
   --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "Google Sans Flex", "Inter Tight", system-ui, sans-serif;
 
   --nav-h: 78px;
   --gutter: clamp(20px, 4vw, 60px);
@@ -58,6 +58,8 @@ button { cursor: pointer; }
 ul, ol { list-style: none; padding: 0; }
 figure { margin: 0; }
 em { font-style: normal; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 
 ::selection { background: var(--accent); color: var(--ink); }
 
@@ -135,6 +137,13 @@ em { font-style: normal; }
 .section { padding-block: var(--pad); }
 .section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 
+/* Nav fixed: en móvil/otras páginas reservamos hueco al saltar a #id.
+   En Molis 2.0 escritorio las secciones son 100svh y el offset va en padding. */
+html { scroll-padding-top: var(--nav-h); }
+@media (min-width: 901px) {
+  html:has(body.page-centro) { scroll-padding-top: 0; }
+}
+
 .theme-dark {
   background: var(--ink);
   color: var(--bone);
@@ -178,11 +187,18 @@ em { font-style: normal; }
   gap: 10px;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.13em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   padding-bottom: 4px;
   border-bottom: 1px solid var(--line);
   transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.link-arrow__pin {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: currentColor;
 }
 .link-arrow span { transition: transform 0.3s var(--ease); }
 .link-arrow:hover { border-color: var(--accent); color: var(--accent); }
@@ -211,8 +227,9 @@ em { font-style: normal; }
   letter-spacing: 0.13em;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.15s var(--ease);
 }
+.btn:active { transform: scale(0.96); }
 .btn__arrow { transition: transform 0.3s var(--ease); font-size: 12px; }
 .btn:hover {
   background: var(--accent);

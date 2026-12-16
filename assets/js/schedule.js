@@ -5,6 +5,7 @@
    solo tenga que editar ese archivo. */
 
 import { $, $$ } from "./utils.js";
+import { keepNow } from "./schedule-now.js";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-");
@@ -93,6 +94,7 @@ async function render(root, n) {
     const today = weekday();
     root.innerHTML = legend(data.dias) + matrix(data.dias, today) + tabs(data.dias, today, `tt${n}`);
     bindTabs(root);
+    keepNow(root, data.dias, today);
     const note = root.dataset.note && $(root.dataset.note);
     if (note && data.nota) note.textContent = data.nota;
   } catch {

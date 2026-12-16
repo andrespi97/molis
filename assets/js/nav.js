@@ -1,16 +1,26 @@
 /* Navegación: nav pegajosa, barra de progreso y menú móvil. */
 
-import { $ } from "./utils.js";
+import { $, $$ } from "./utils.js";
 
 export function initNav() {
   const nav = $("#nav");
   const burger = $("#burger");
   const menu = $("#menu");
   const progressBar = $("#progressBar");
+  // Molis 2.0: mientras la nav está encima de una zona oscura (hero de vídeo,
+  // zonas, tarifas, footer) va en cristal oscuro; si no, en cristal claro.
+  const darkZones = document.body.classList.contains("page-centro") ? $$(".hero2, .zones, .theme-dark, .footer") : [];
 
   const onScroll = () => {
     const y = window.scrollY;
     nav.classList.toggle("is-stuck", y > 24);
+    if (darkZones.length) {
+      const line = nav.offsetHeight;
+      nav.classList.toggle("is-on-dark", darkZones.some((z) => {
+        const r = z.getBoundingClientRect();
+        return r.top <= line && r.bottom > line;
+      }));
+    }
     document.body.classList.toggle("has-scrolled", y > window.innerHeight * 0.55);
 
     const doc = document.documentElement;

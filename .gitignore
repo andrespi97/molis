@@ -1,1 +1,5 @@
 .claude/*
+.DS_Store
+.agents/
+.taste-skill/
+shots/

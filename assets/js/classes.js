@@ -51,11 +51,13 @@ export function initClasses() {
   else preview.insertAdjacentHTML("afterbegin", pictures);
 
   const imgs = $$("img", preview);
-  const names = rows.map((row) => $(".class-row__name", row)?.textContent.trim() || "");
+  const names = label
+    ? rows.map((row) => $(".class-row__name", row)?.textContent.trim() || "")
+    : null;
 
   const activate = (index) => {
     imgs.forEach((img, i) => img.classList.toggle("is-active", i === index));
-    if (label) label.textContent = `${String(index + 1).padStart(2, "0")} / ${names[index]}`;
+    if (label && names) label.textContent = `${String(index + 1).padStart(2, "0")} / ${names[index]}`;
   };
 
   rows.forEach((row) => {
