@@ -6,7 +6,7 @@
   row-gap: 48px;
   align-items: start;
 }
-.contact__copy { grid-column: 1 / 7; }
+.contact__copy { grid-column: 1 / -1; max-width: 52rem; }
 .contact__lead {
   margin-top: 24px;
   max-width: 40ch;
@@ -34,7 +34,37 @@
 .contact__info dd { font-size: 15.5px; line-height: 1.55; }
 .contact__info a { border-bottom: 1px solid var(--line); }
 .contact__info a:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
+.contact__info .contact__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 14px;
+  border-bottom: 0;
+  background: var(--paper);
+  border-radius: 12px;
+  text-align: left;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.contact__ico { flex: none; }
+.contact__row:hover { background: #e4dfd4; color: var(--ink); }
 .contact__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.page-centro .contact__action-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.page-centro .contact__action-ico { flex: none; width: 18px; height: 18px; }
+.page-centro .contact__actions .btn--accent {
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), transform 0.15s var(--ease);
+}
+.page-centro .contact__actions .btn--accent:hover { box-shadow: 4px 4px 0 var(--accent); }
+.page-centro .contact__actions .btn--ghost {
+  --btn-bg: var(--paper);
+  border-color: var(--line);
+}
 
 .contact__card {
   grid-column: 8 / 13;
@@ -76,4 +106,28 @@
   line-height: 1.7;
   letter-spacing: 0.04em;
   color: #979186;
+}
+
+@media (max-width: 640px) {
+  .page-centro .contact__copy { text-align: center; }
+  .page-centro .contact__lead { margin-inline: auto; }
+  .page-centro .contact .display { text-wrap: balance; }
+  .page-centro .contact__info { gap: 10px; }
+  .page-centro .contact__info dt { text-align: center; }
+  .page-centro .contact__row {
+    justify-content: center;
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.15s var(--ease);
+  }
+  .page-centro .contact__row:active { transform: scale(0.96); }
+  .page-centro .contact__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .page-centro .contact__actions .btn {
+    width: 100%;
+    min-height: 52px;
+    justify-content: space-between;
+    padding-inline: 18px;
+  }
 }

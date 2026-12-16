@@ -20,14 +20,18 @@
   line-height: 1.55;
   color: #a9a398;
 }
-.footer__social { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; }
+.footer__social { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 22px; }
 .footer__social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #c6c0b4;
 }
+.footer__social svg { flex: none; }
 .footer__social a:hover { color: var(--accent); }
 .footer__col h4 {
   margin-bottom: 14px;
@@ -50,7 +54,6 @@
 .footer__col p + p { margin-top: 12px; }
 
 .footer__word {
-  margin-left: -0.03em;
   font-family: var(--font-display);
   font-size: min(23vw, 22rem);
   line-height: 0.82;
@@ -81,7 +84,12 @@
 .footer__legal { display: flex; gap: 8px; flex-wrap: wrap; }
 .footer__legal a:hover,
 .footer__up:hover { color: var(--accent); }
-.footer__up { display: inline-flex; align-items: center; gap: 7px; }
+.footer__up {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+}
 
 /* ---------- CTA móvil ---------- */
 .mobile-cta {
@@ -106,6 +114,14 @@
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  transition: transform 0.15s var(--ease);
 }
+.mobile-cta a:active { transform: scale(0.96); }
 .mobile-cta__main { flex: 1; background: var(--accent); color: var(--ink); }
 .mobile-cta__call { flex: none; padding-inline: 18px; border: 1px solid var(--line-light); color: var(--bone); }
+
+@media (max-width: 640px) {
+  .footer__col a,
+  .footer__social a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer__col a { line-height: 1.2; }
+}

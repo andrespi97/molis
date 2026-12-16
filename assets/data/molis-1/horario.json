@@ -1,0 +1,478 @@
+{
+  "centro": "Molis 1.0",
+  "nota": "Domingo cerrado. Pista abierta de 07:00 a 21:30.",
+  "dias": [
+    {
+      "dia": "Lunes",
+      "franjas": [
+        {
+          "hora": "07:30",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "09:15",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "10:30",
+          "clases": [
+            {
+              "nombre": "Fullbody",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "16:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "17:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "18:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "19:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            },
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "20:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            },
+            {
+              "nombre": "Fullbody",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "21:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dia": "Martes",
+      "franjas": [
+        {
+          "hora": "07:30",
+          "clases": [
+            {
+              "nombre": "Fullbody",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "09:15",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "10:30",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "16:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "17:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "18:00",
+          "clases": [
+            {
+              "nombre": "Fullbody",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "19:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            },
+            {
+              "nombre": "Fullbody",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "20:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            },
+            {
+              "nombre": "Mobility",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "21:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dia": "Miércoles",
+      "franjas": [
+        {
+          "hora": "07:30",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "09:15",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "10:30",
+          "clases": [
+            {
+              "nombre": "Fullbody",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "16:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "17:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "18:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "19:00",
+          "clases": [
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            },
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "20:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            },
+            {
+              "nombre": "Fullbody",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "21:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dia": "Jueves",
+      "franjas": [
+        {
+          "hora": "07:30",
+          "clases": [
+            {
+              "nombre": "Fullbody",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "09:15",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "10:30",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "16:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "17:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "18:00",
+          "clases": [
+            {
+              "nombre": "Fullbody",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "19:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            },
+            {
+              "nombre": "Fullbody",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "20:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            },
+            {
+              "nombre": "Hyfit",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "21:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dia": "Viernes",
+      "franjas": [
+        {
+          "hora": "07:30",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "09:15",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "10:30",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "16:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "17:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "18:00",
+          "clases": [
+            {
+              "nombre": "Fullbody",
+              "duracion": "45'"
+            }
+          ]
+        },
+        {
+          "hora": "19:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        },
+        {
+          "hora": "20:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dia": "Sábado",
+      "franjas": [
+        {
+          "hora": "10:00",
+          "clases": [
+            {
+              "nombre": "WOD",
+              "duracion": "60'"
+            },
+            {
+              "nombre": "Open Box",
+              "duracion": "10–12",
+              "abierta": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

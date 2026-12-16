@@ -1,0 +1,156 @@
+/* ---------- Tarjetas esmeriladas (Molis 2.0) ----------
+   Cristal esmerilado: fondo translúcido, desenfoque fuerte con algo de saturación,
+   borde claro fino y un brillo en el canto superior. Para que se note hace falta
+   algo detrás: el vídeo del hero, o una foto de fondo (.frost-bg) en tarifas y
+   en la tarjeta de clase gratis. */
+
+.page-centro {
+  --frost-blur: blur(24px) saturate(165%);
+  --frost-dark: rgba(16, 16, 16, 0.38);
+  --frost-light: rgba(242, 239, 232, 0.72);
+  --frost-edge: rgba(242, 239, 232, 0.2);
+  --frost-shine: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+/* Foto de fondo común */
+.frost-bg {
+  display: block; /* base.css pone picture en display: contents */
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.frost-bg img { width: 100%; height: 100%; object-fit: cover; }
+.frost-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 11, 11, 0.82), rgba(11, 11, 11, 0.55) 45%, rgba(11, 11, 11, 0.8));
+}
+
+/* Hero: ubicación */
+.page-centro .hero2__where {
+  background: var(--frost-dark);
+  border-color: var(--frost-edge);
+  box-shadow: var(--frost-shine);
+  -webkit-backdrop-filter: var(--frost-blur);
+  backdrop-filter: var(--frost-blur);
+}
+
+/* Tarifas */
+.frost-section { position: relative; overflow: hidden; isolation: isolate; }
+.frost-section > .wrap { position: relative; z-index: 1; }
+.page-centro .pricing__intro { color: #d6d1c6; }
+.page-centro .plans {
+  gap: 12px;
+  background: none;
+  border: 0;
+}
+.page-centro .plan {
+  background: var(--frost-dark);
+  border: 1px solid var(--frost-edge);
+  box-shadow: var(--frost-shine);
+  -webkit-backdrop-filter: var(--frost-blur);
+  backdrop-filter: var(--frost-blur);
+}
+.page-centro .plan:hover { background: rgba(28, 28, 28, 0.5); }
+.page-centro .plan--featured {
+  background: var(--frost-light);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.page-centro .plan--featured:hover { background: rgba(246, 243, 237, 0.82); }
+.page-centro .plan ul { color: #ddd8cd; }
+.page-centro .plan--featured ul { color: #2e2b27; }
+.page-centro .plan__head p,
+.page-centro .price small { color: #bdb7ab; }
+.page-centro .plan--featured .plan__head p,
+.page-centro .plan--featured .price small { color: #3f3b35; }
+.page-centro .extras {
+  margin-top: 12px;
+  padding: 0 20px;
+  background: var(--frost-dark);
+  border: 1px solid var(--frost-edge);
+  box-shadow: var(--frost-shine);
+  -webkit-backdrop-filter: var(--frost-blur);
+  backdrop-filter: var(--frost-blur);
+}
+.page-centro .extras li { border-color: var(--frost-edge); }
+.page-centro .extras li + li { padding-left: 20px; }
+.page-centro .extras span { color: #bdb7ab; }
+.page-centro .extras span small { color: #ddd8cd; }
+
+/* Clase gratis: la tarjeta flota sobre una foto */
+.contact__visual {
+  position: relative;
+  grid-column: 8 / 13;
+  padding: clamp(22px, 3vw, 40px);
+  overflow: hidden;
+  isolation: isolate;
+}
+.contact__visual .frost-bg::after { background: rgba(11, 11, 11, 0.35); }
+.page-centro .contact__card {
+  position: relative;
+  z-index: 1;
+  background: var(--frost-dark);
+  border-color: var(--frost-edge);
+  box-shadow: var(--frost-shine);
+  -webkit-backdrop-filter: var(--frost-blur);
+  backdrop-filter: var(--frost-blur);
+}
+.page-centro .contact__card-note { color: #c9c3b7; border-color: var(--frost-edge); }
+
+/* Parallax del fondo de tarifas: al moverse la foto, cambia lo que se ve a través
+   del cristal. La foto se amplía lo justo para que el desplazamiento no deje bordes. */
+.frost-section .frost-bg.parallax img { transform: translate3d(0, var(--parallax-y), 0) scale(1.15); }
+
+/* Nav: cristal claro sobre la página y cristal oscuro mientras está sobre el hero */
+.page-centro .nav.is-stuck {
+  background: rgba(242, 239, 232, 0.74);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+.page-centro .nav.is-stuck.is-on-dark {
+  background: rgba(11, 11, 11, 0.36);
+  border-bottom-color: var(--frost-edge);
+  color: var(--bone);
+}
+.page-centro .nav.is-stuck.is-on-dark .nav__links a { color: var(--bone); }
+.page-centro .nav.is-stuck.is-on-dark .logo__tag { color: #cdc7ba; border-color: var(--line-light); }
+.page-centro .nav.is-stuck.is-on-dark .nav__sister { color: #cdc7ba; }
+.page-centro .nav.is-stuck.is-on-dark .nav__sister:hover { color: var(--accent); }
+.page-centro .nav.is-stuck.is-on-dark .burger { border-color: var(--line-light); }
+.page-centro .nav.is-stuck.is-on-dark .nav__cta { --btn-bg: var(--bone); --btn-fg: var(--ink); border-color: var(--bone); }
+.page-centro .nav.is-stuck.is-on-dark .nav__cta:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+
+/* Barra fija de móvil en cristal oscuro */
+.page-centro .mobile-cta {
+  background: rgba(11, 11, 11, 0.5);
+  border-top-color: var(--frost-edge);
+  -webkit-backdrop-filter: var(--frost-blur);
+  backdrop-filter: var(--frost-blur);
+}
+
+/* Sin soporte de backdrop-filter: tarjetas casi opacas para que el texto se lea */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .page-centro .hero2__where,
+  .page-centro .plan,
+  .page-centro .extras,
+  .page-centro .contact__card { background: rgba(11, 11, 11, 0.88); }
+  .page-centro .plan--featured { background: rgba(242, 239, 232, 0.96); }
+  .page-centro .nav.is-stuck { background: rgba(242, 239, 232, 0.95); }
+  .page-centro .nav.is-stuck.is-on-dark,
+  .page-centro .mobile-cta { background: rgba(11, 11, 11, 0.9); }
+}
+
+@media (max-width: 900px) {
+  /* En móvil, sin parallax en el fondo: con el frost encima puede ir a tirones */
+  .frost-section .frost-bg.parallax img { transform: none; will-change: auto; }
+  .contact__visual { grid-column: 1 / -1; max-width: 620px; margin-top: 40px; }
+  .page-centro .contact__visual .contact__card { margin-top: 0; max-width: none; }
+}
+@media (max-width: 640px) {
+  .page-centro .extras { padding: 0 16px; }
+  .page-centro .extras li + li { padding-left: 0; }
+  .page-centro .extras li { border-right: 0; border-bottom: 1px solid var(--frost-edge); }
+  .page-centro .extras li:last-child { border-bottom: 0; }
+  .contact__visual { padding: 16px; }
+}

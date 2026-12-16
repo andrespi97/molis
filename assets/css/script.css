@@ -1,0 +1,18 @@
+/* ---------- Cursiva artística (Molis 2.0) ----------
+   Solo el «2.0» del título del hero va en Alex Brush.
+   «Molis» y el resto de titulares conservan Anton. */
+
+.page-centro {
+  --font-script: "Alex Brush", "Snell Roundhand", cursive;
+}
+
+.page-centro .hero2__name em {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.42em;
+  line-height: 0;
+  padding-left: 0.05em;
+}

@@ -1,9 +1,13 @@
 # Molis Box · Cross Training en Mos
 
-Sitio de una página para **Molis Box**, box de cross training en Camiño Santiaguiño, 8 · 36417 Guizán, Mos (Pontevedra). HTML, CSS y JavaScript estáticos: sin framework, sin build y sin dependencias de npm.
+Web de **Molis Box**, con dos centros en Mos (Pontevedra). HTML, CSS y JavaScript estáticos: sin framework, sin build y sin dependencias de npm.
+
+- **`/` → Molis 2.0**, el nuevo centro (Hyfit, cross training, Brazilian jiu-jitsu, cafetería). Es la home y la que se promociona.
+- **`/molis-1/` → Molis 1.0**, el box de siempre en Camiño Santiaguiño, Guizán. Se enlaza desde el nav («Molis 1.0»).
 
 ```
-index.html              · página principal (secciones, copia, SEO, JSON-LD)
+index.html              · Molis 2.0 (home): hero con vídeo, el centro, zonas, horario, tarifas, ubicación
+molis-1/index.html      · Molis 1.0 (la web anterior, con rutas ../assets/)
 privacidad.html         · aviso legal, privacidad y cookies
 robots.txt              · indexación (privacidad.html excluida)
 sitemap.xml             · mapa del sitio
@@ -12,6 +16,8 @@ assets/css/styles.css   · índice que importa los módulos, en orden de cascada
 assets/css/base.css     · tokens, reset, layout, tipografía y botones
 assets/css/nav.css      · navegación, menú móvil y parallax
 assets/css/hero.css     · hero y marquesina
+assets/css/hero-2.css   · hero con vídeo de Molis 2.0
+assets/css/center.css   · página de centro: enlace al otro centro, cifras, zonas, banda final
 assets/css/manifesto.css, classes.css, schedule.css, pricing.css,
 band.css, live.css, contact.css · un archivo por sección
 assets/css/footer.css   · footer y CTA móvil
@@ -24,15 +30,65 @@ assets/js/utils.js      · helpers ($, $$, reduced motion)
 assets/js/nav.js        · nav pegajosa, progreso y menú
 assets/js/reveal.js     · reveals y scrollspy
 assets/js/classes.js    · filas de clases y foto de vista previa
-assets/js/schedule-data.js · datos del horario semanal
-assets/js/schedule.js   · render del horario
+assets/js/schedule.js   · horario compacto (matriz en escritorio, pestañas por día en móvil)
+assets/js/pricing.js    · tarifas desde JSON
+assets/js/trial.js      · enlace de la clase de prueba gratis (TRIAL_URL)
+assets/js/hero-video.js · vídeo de fondo del hero 2.0 (solo ≥768px, con pausa)
 assets/js/parallax.js   · parallax
 assets/js/video.js      · reels de vídeo
 assets/js/year.js       · año del footer
 
+assets/data/molis-1/, molis-2/ · horario.json y tarifas.json de cada centro
 assets/img/             · fotos optimizadas, logo, posters y OG image
+assets/placeholder/     · vídeo y fotos PROVISIONALES de Molis 2.0 (ver CREDITS.md)
 assets/video/           · reels verticales WOD e Hyfit
 ```
+
+## Horarios y tarifas (datos)
+
+Horario y tarifas de cada centro están en `assets/data/<centro>/horario.json` y
+`tarifas.json`. Para cambiarlos solo hay que editar esos archivos: la web los lee al
+cargar. Es el paso previo al **panel de admin** para Adrián: con solo front-end no se
+pueden guardar cambios, así que el panel necesitará algo en servidor, aunque no un
+backend propio. Opciones: Decap/Sveltia CMS (edita estos JSON en el repo de GitHub con
+login) o una Google Sheet publicada que la web lea.
+
+## Clase de prueba gratis
+
+Todos los botones «Reserva tu clase gratis» llevan `data-trial`. Cuando exista el
+enlace de reserva, pégalo en `TRIAL_URL` (`assets/js/trial.js`). Hasta entonces abren
+WhatsApp de Adrián con un mensaje ya escrito.
+
+## Pendiente en Molis 2.0
+
+Los datos sin confirmar llevan `data-pending="[PENDIENTE] …"` y se ven con un
+subrayado discontinuo naranja. Para listarlos:
+
+```bash
+grep -rn "PENDIENTE" index.html assets/data/molis-2 assets/js/trial.js
+```
+
+Faltan: dirección y enlace de Maps, m², fecha y horario de apertura, zonas y
+disciplinas, horario de clases (el actual es de ejemplo) y enlace de reserva.
+Las tarifas del 2.0 ya son las reales (Start, Active, Plus, Unlimited, clase extra y drop-in).
+**No publicar en `main` mientras quede alguno** (se trabaja en la rama `molis-2`).
+Hay que confirmar también con Adrián si «Molis Gym +10 €/mes» sigue en las tarifas del 1.0.
+
+## Shot list Molis 2.0
+
+El vídeo y las fotos de `assets/placeholder/` son de bancos libres (Mixkit y Wikimedia
+Commons) y solo sirven para ver cómo queda. Lo que hay que pedir a los fotógrafos:
+
+1. **Loop del hero** (horizontal 16:9): clase de Hyfit a tope, plano general fijo, 10–15 s, sin música.
+2. **Plano general de la nave vacía** desde una esquina alta, para enseñar los m².
+3. **Una foto por zona**: box, zona Hyfit, tatami, cafetería, vestuarios, recepción.
+4. **Fachada y acceso**, de día y de noche, con el rótulo.
+5. **Brazilian jiu-jitsu en acción** (2–3 fotos) y detalle del tatami.
+6. **Cafetería con gente**: ambiente y producto.
+7. **Retratos de coaches**: mismo fondo y encuadre para todos.
+8. **Detalles**: barras, discos con logo, pizarra del WOD.
+
+Cada plano en vertical 4:5 y en horizontal 16:9. Vídeo en 4K o 1080p.
 
 ## Estructura del código
 
@@ -74,14 +130,15 @@ No abras `index.html` con `file://`: los módulos ES y los vídeos necesitan ser
 - Molis Gym · +10 €/mes
 - Bono 1 sesión · 8 €
 
-El horario de `#horarios` sigue la imagen de horarios facilitada por el box (L–V con varias franjas a las 19:00 y 20:00, sábado 10:00 + Open Box). Se renderiza desde el array `SCHEDULE` en `assets/js/schedule-data.js`; el día actual se marca automáticamente.
+El horario de Molis 1.0 sigue la imagen de horarios facilitada por el box (L–V con varias franjas a las 19:00 y 20:00, sábado 10:00 + Open Box). Se renderiza desde `assets/data/molis-1/horario.json`: en escritorio es una matriz días × horas que cabe en una pantalla y en móvil (≤900px) son pestañas por día; el día actual se marca automáticamente.
 
 ## Diseño y comportamiento
 
 - **Paleta:** naranja de marca `#f05a22`, tinta `#0b0b0b`, hueso `#f2efe8`, papel `#e7e2d7`. `--accent-ink` se usa para texto naranja pequeño sobre fondo claro (contraste AA).
 - **Tipografía:** Anton (titulares), Inter Tight (texto) y JetBrains Mono (etiquetas). Se cargan desde Google Fonts. Cuerpo a 15–17px y etiquetas mono a 10–11.5px para lectura cómoda; textos de relleno reducidos al mínimo.
-- **Estructura:** hero → marquee → 01 El box → 02 Disciplinas → 03 Horarios → 04 Tarifas → banda full-bleed → 05 En vivo → 06 Contacto → footer.
-- **Medios a pantalla completa:** el hero se parte en dos paneles con los textos hacia los bordes (`Molis 1.0` y `Molis 2.0`) y una tarjeta central de promo compartida con CTA; el manifiesto usa dos fotos a sangre (~88svh) con el texto encima; los dos reels de “En vivo” ocupan el ancho completo a ~86svh con el titular integrado y la galería va a sangre. En ≤900px reels y galería pasan a carrusel horizontal con snap.
+- **Estructura Molis 2.0 (`/`):** hero con vídeo, clase gratis y ubicación → marquee → El centro (cifras) → Zonas → Horario → Tarifas → Ubicación → banda final → footer.
+- **Estructura Molis 1.0 (`/molis-1/`):** hero → marquee → El box → Clases → Horarios → Tarifas → banda → galería → Contacto → footer.
+- **Medios a pantalla completa:** el hero de 2.0 es un vídeo a sangre (foto fija en móvil y con movimiento reducido) y el de 1.0 una foto a todo el ancho; el manifiesto usa dos fotos a sangre (~88svh) con el texto encima; los dos reels de “En vivo” ocupan el ancho completo a ~86svh con el titular integrado y la galería va a sangre. En ≤900px reels y galería pasan a carrusel horizontal con snap.
 - **Navegación sobre imagen:** en el hero la nav va en hueso; al hacer scroll pasa a fondo hueso con texto tinta.
 - **Parallax:** hero, fotos del manifesto, banda y galería mediante `data-parallax` y `--parallax-y`. Se desactiva con `prefers-reduced-motion: reduce`.
 - **Vídeo:** `wod.mp4` arranca silenciado y en bucle cuando la sección se acerca al viewport; `hyfit.mp4` es click-to-play. Ambos usan `preload="none"`, poster WebP y botón de pausa/reproducción accesible. Los MP4 van sin pista de audio y con `faststart`.

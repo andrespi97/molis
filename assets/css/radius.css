@@ -1,0 +1,36 @@
+/* ---------- Esquinas redondeadas (Molis 2.0) ----------
+   Una sola escala: tarjetas y fotos 20px, botones y controles 10px, piezas
+   pequeñas 6px. Lo que va dentro de una tarjeta pegado al borde (la etiqueta
+   «Más elegida») sigue la curva de la tarjeta. El Molis 1.0 conserva sus
+   esquinas rectas: todo va bajo .page-centro. */
+
+.page-centro {
+  --r-card: 20px;
+  --r-media: 20px;
+  --r-control: 10px;
+  --r-chip: 6px;
+}
+
+/* Tarjetas */
+.page-centro :is(.hero2__where, .glossy-btn, .plan, .extras, .contact__card) { border-radius: var(--r-card); }
+.page-centro .glossy-btn__face { border-radius: calc(var(--r-card) - 1px); }
+.page-centro .contact__visual { border-radius: calc(var(--r-card) + 8px); }
+.page-centro .plan__badge { border-radius: 0 calc(var(--r-card) - 1px) 0 var(--r-control); }
+
+/* Fotos: el contenedor recorta y la imagen hereda la curva para que su
+   contorno de 1px la siga */
+.page-centro :is(.coach__media) { border-radius: var(--r-media); }
+.page-centro :is(.coach__media) img { border-radius: inherit; }
+
+/* Botones y controles */
+.page-centro :is(.btn, .tt-tab, .burger, .mobile-cta a, .zones .class-row) {
+  border-radius: var(--r-control);
+}
+
+/* Piezas pequeñas */
+.page-centro :is(.tt-chip) { border-radius: var(--r-chip); }
+
+@media (max-width: 900px) {
+  /* Miniaturas de zonas en móvil */
+  .page-centro .zones .classes__list > li::after { border-radius: var(--r-control); }
+}

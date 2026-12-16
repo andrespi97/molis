@@ -1,0 +1,18 @@
+{
+  "centro": "Molis 2.0",
+  "planes": [
+    { "nombre": "Start", "lema": "5 clases / mes", "precio": "44,90", "periodo": "/ mes",
+      "incluye": ["Ideal para empezar o complementar tu entrenamiento"] },
+    { "nombre": "Active", "lema": "9 clases / mes", "precio": "59,90", "periodo": "/ mes",
+      "incluye": ["Perfecto para entrenar 2 días por semana"] },
+    { "nombre": "Plus", "lema": "14 clases / mes", "precio": "74,90", "periodo": "/ mes", "destacado": "Más elegida",
+      "incluye": ["Ideal para entrenar 3 días por semana"] },
+    { "nombre": "Unlimited", "lema": "Clases ilimitadas", "precio": "84,90", "periodo": "/ mes",
+      "incluye": ["Entrena cuando quieras, sin límites"] }
+  ],
+  "extras": [
+    { "nombre": "Clase de prueba", "detalle": "Tu primera clase en Molis 2.0", "precio": "Gratis" },
+    { "nombre": "Clase extra", "detalle": "Para socios, una vez agotadas tus clases", "precio": "8,90 €" },
+    { "nombre": "Drop-in", "detalle": "Para clientes externos", "precio": "12 €" }
+  ]
+}
