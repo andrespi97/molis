@@ -16,7 +16,7 @@ const plan = (p) => `
   <article class="plan${p.destacado ? " plan--featured" : ""}">
     ${p.destacado ? `<span class="plan__badge">${esc(p.destacado)}</span>` : ""}
     <div class="plan__head"><h3>${esc(p.nombre)}</h3><p>${esc(p.lema)}</p></div>
-    <p class="price"><span${pending(p)}>${amount(p.precio)}</span><sup>€</sup><small>${esc(p.periodo)}</small></p>
+    <p class="price"><span${pending(p)}>${amount(p.precio)}</span><span class="price__unit"><sup>€</sup><small>${esc(p.periodo)}</small></span></p>
     <ul>${p.incluye.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
   </article>`;
 

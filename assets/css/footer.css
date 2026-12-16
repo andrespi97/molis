@@ -20,14 +20,18 @@
   line-height: 1.55;
   color: #a9a398;
 }
-.footer__social { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; }
+.footer__social { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 22px; }
 .footer__social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #c6c0b4;
 }
+.footer__social svg { flex: none; }
 .footer__social a:hover { color: var(--accent); }
 .footer__col h4 {
   margin-bottom: 14px;

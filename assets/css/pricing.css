@@ -82,8 +82,10 @@
   font-family: var(--font-display);
   line-height: 0.85;
 }
-.price span { font-size: clamp(3.3rem, 4.8vw, 4.7rem); letter-spacing: -0.015em; }
+.price > span:not(.price__unit) { font-size: clamp(3.3rem, 4.8vw, 4.7rem); letter-spacing: -0.015em; }
 .price span i { font-style: normal; font-size: 0.5em; letter-spacing: 0; }
+/* En desktop no genera caja: € y periodo siguen en la fila del precio. */
+.price__unit { display: contents; }
 .price sup { font-size: 1.25rem; align-self: flex-start; margin-top: 0.3em; }
 .price small {
   font-family: var(--font-mono);

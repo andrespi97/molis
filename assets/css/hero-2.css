@@ -194,7 +194,6 @@
   letter-spacing: 0.06em;
 }
 .glossy-btn .btn__arrow {
-  margin-left: auto;
   transition: transform 0.3s var(--ease);
 }
 .glossy-btn:hover {
@@ -231,6 +230,10 @@
   color: var(--accent);
 }
 .hero2__where-addr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
   width: 100%;
   margin: 0;
   font-family: var(--font-display);
@@ -239,28 +242,14 @@
   text-align: center;
   text-transform: uppercase;
 }
+.hero2__where-city {
+  display: block;
+}
 .hero2__where .link-arrow {
   min-height: 40px;
   justify-content: center;
   margin-inline: auto;
 }
-
-.hero2__toggle {
-  position: absolute;
-  right: var(--gutter);
-  top: calc(var(--nav-h) + 14px);
-  min-height: 40px;
-  padding: 0 14px;
-  background: rgba(11, 11, 11, 0.5);
-  border: 1px solid var(--line-light);
-  border-radius: 2px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--bone);
-}
-.hero2__toggle:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
 
 /* Tira de texto en movimiento (sin fondo): velocidad base + empuje del scroll */
 .ticker {
@@ -340,9 +329,47 @@
   .hero2__name { font-size: clamp(3.6rem, 21vw, 5.4rem); }
   .hero2__side { max-width: none; }
   .glossy-btn.hero2__cta { height: 52px; }
-  .hero2__where .link-arrow { min-height: 44px; }
-  .hero2__where { padding: 14px 16px; max-width: none; }
-  .hero2__where-addr { font-size: 1.3rem; }
+  .hero2__where {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    max-width: none;
+    text-align: left;
+  }
+  .hero2__where-addr {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+    align-items: flex-start;
+    text-align: left;
+    font-size: 1.15rem;
+  }
+  .hero2__where-city {
+    font-size: 0.72em;
+    letter-spacing: 0.02em;
+    opacity: 0.78;
+  }
+  .hero2__where .link-arrow {
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-inline: 0;
+    min-height: 0;
+    padding: 4px 8px;
+    border-bottom: 0;
+    text-align: center;
+  }
+  .hero2__where .link-arrow__label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    line-height: 1.2;
+  }
   .ticker__item { font-size: 1.25rem; }
 }
 @media (max-height: 700px) and (min-width: 901px) {

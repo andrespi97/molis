@@ -210,6 +210,37 @@
 
   .plans { grid-template-columns: 1fr; }
   .plans .plan--featured { order: -1; }
+  .plan {
+    text-align: center;
+  }
+  .plan__head,
+  .plan ul,
+  .price { width: 100%; }
+  .plan li { padding-left: 0; }
+  .plan li::before {
+    position: static;
+    margin-right: 0.35em;
+  }
+  /* El badge ocupa la esquina; el título centrado no debe meterse debajo. */
+  .plan--featured { padding-top: 46px; }
+  .price {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+    justify-items: center;
+    column-gap: 4px;
+  }
+  .price > span:not(.price__unit) { grid-column: 2; }
+  /* La cifra queda en el centro; € (arriba) y / mes (baseline) cuelgan a la derecha. */
+  .price__unit {
+    display: flex;
+    align-items: flex-start;
+    align-self: stretch;
+    gap: 4px;
+    grid-column: 3;
+    justify-self: start;
+  }
+  .price__unit small { align-self: flex-end; }
   .extras { grid-template-columns: 1fr; }
   .extras li { padding: 14px 0; border-right: 0; border-bottom: 1px solid var(--line-light); }
   .extras li:last-child { border-bottom: 0; }
@@ -234,6 +265,45 @@
   .footer__bottom { justify-content: flex-start; }
   .footer__up { margin-left: auto; }
   .footer__word { font-size: 24vw; }
+
+  .page-centro .footer__top { justify-items: center; text-align: center; }
+  .page-centro .footer__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .page-centro .footer__brand p { margin-inline: auto; }
+  .page-centro .footer__social { justify-content: center; }
+  .page-centro .footer__social a {
+    min-height: 44px;
+    padding-inline: 14px;
+    border: 1px solid var(--line-light);
+    border-radius: 10px;
+  }
+  .page-centro .footer__social a:active { transform: scale(0.96); }
+  .page-centro .footer__col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  .page-centro .footer__top > :last-child { grid-column: 1 / -1; }
+  .page-centro .footer__col a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 40px;
+  }
+  .page-centro .footer__col p { text-align: center; }
+  .page-centro .footer__bottom {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .page-centro .footer__legal { justify-content: center; }
+  .page-centro .footer__up { margin-left: 0; }
 }
 
 /* Móvil en horizontal o ventanas muy bajas: mantén el cara a cara sin amontonar */

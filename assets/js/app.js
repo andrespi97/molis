@@ -12,7 +12,7 @@ import { initPricing } from "./pricing.js";
 import { initTrial } from "./trial.js";
 import { initParallax } from "./parallax.js";
 import { initVideo } from "./video.js";
-import { initHeroVideo } from "./hero-video.js";
+import { initHeroVideo } from "./hero-video.js?v=hero-mobile-4";
 import { initTicker } from "./ticker.js";
 import { initCounters } from "./counters.js";
 import { initYear } from "./year.js";

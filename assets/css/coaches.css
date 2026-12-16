@@ -65,3 +65,49 @@
   .coaches__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .coach__media { aspect-ratio: 4 / 5; max-height: none; }
 }
+
+/* Teléfono: ficha en fila. La foto en 5/4 recortaba la cara; aquí el retrato
+   queda a la izquierda y el nombre se centra contra él. */
+@media (max-width: 640px) {
+  .coaches__intro {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .coaches__intro p { margin-inline: auto; }
+  .coaches .display { text-wrap: balance; }
+  .coaches__grid {
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .coach {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: center;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .coach__media {
+    grid-row: 1 / span 2;
+    width: 108px;
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+  .page-centro .coaches .coach__media { border-radius: 12px; }
+  .coach:nth-child(1) .coach__media img { object-position: 72% 22%; }
+  .coach:nth-child(2) .coach__media img { object-position: 62% 40%; }
+  .coach:nth-child(3) .coach__media img { object-position: 50% 30%; }
+  .coach__name {
+    grid-column: 2;
+    align-self: end;
+    margin-top: 0;
+    padding-bottom: 2px;
+    font-size: 2rem;
+  }
+  .coach__role {
+    grid-column: 2;
+    align-self: start;
+    margin-top: 0;
+    padding-top: 2px;
+  }
+}

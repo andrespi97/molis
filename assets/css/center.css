@@ -196,7 +196,60 @@ body.menu-open .nav__sister { opacity: 0; pointer-events: none; }
   .stats > div:nth-last-child(-n + 2) { border-bottom: 0; }
 }
 @media (max-width: 640px) {
-  .stats dd { font-size: clamp(2.2rem, 11vw, 3rem); }
+  .centro__grid {
+    align-items: center;
+    text-align: center;
+  }
+  .centro__copy { width: 100%; max-width: none; }
+  .centro .display { text-wrap: balance; }
+  .centro__lead {
+    margin-inline: auto;
+    text-wrap: pretty;
+  }
+  .centro .display,
+  .centro__lead { text-align: center; }
+  /* El padding asimétrico (0 a un lado) desplazaba la cifra del centro visual de la celda. */
+  .stats > div,
+  .stats > div:first-child,
+  .stats > div:last-child,
+  .stats > div:nth-child(odd),
+  .stats > div:nth-child(even) {
+    padding: 18px 8px;
+    text-align: center;
+  }
+  .stats dt,
+  .stats dd { text-align: center; }
+  .stats dd {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: baseline;
+    justify-items: center;
+    font-size: clamp(2.2rem, 11vw, 3rem);
+  }
+  .stats dd > span { grid-column: 2; }
+  .stats dd small {
+    grid-column: 3;
+    margin-left: 4px;
+    justify-self: start;
+  }
   .centro .btn,
-  .cta-band .btn { width: 100%; justify-content: space-between; }
+  .cta-band .btn { width: 100%; justify-content: center; }
+  .zones .class-row { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .zones .class-row__num {
+    align-self: center;
+    padding-top: 0;
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    line-height: 0.8;
+    letter-spacing: 0.02em;
+    color: var(--bone);
+  }
+  .zones .classes__intro {
+    text-align: center;
+  }
+  .zones .classes__intro .display { text-wrap: balance; }
+  .zones .classes__intro p {
+    margin-inline: auto;
+    text-wrap: pretty;
+  }
 }
