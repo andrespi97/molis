@@ -146,7 +146,7 @@
   .footer__brand { grid-column: 1 / -1; }
   .footer__brand p { max-width: 40ch; }
 
-  body { padding-bottom: 62px; }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .mobile-cta {
     display: flex;
     opacity: 0;
@@ -180,7 +180,7 @@
 
   .nav__cta { display: none; }
   .nav .logo__word { font-size: 24px; }
-  .nav .logo__mark { width: 36px; height: 36px; }
+  .nav .logo__mark { width: 56px; height: 56px; }
 
   .hero__side { padding: 14px 14px 20px; }
   .hero__name { font-size: clamp(2.1rem, 9.6vw, 3rem); }
@@ -242,7 +242,12 @@
   }
   .price__unit small { align-self: flex-end; }
   .extras { grid-template-columns: 1fr; }
-  .extras li { padding: 14px 0; border-right: 0; border-bottom: 1px solid var(--line-light); }
+  .extras li {
+    align-items: center;
+    padding: 14px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-light);
+  }
   .extras li:last-child { border-bottom: 0; }
 
   .band { min-height: clamp(520px, 80svh, 700px); }

@@ -23,7 +23,7 @@
 .page-centro :is(.coach__media) img { border-radius: inherit; }
 
 /* Botones y controles */
-.page-centro :is(.btn, .tt-tab, .burger, .mobile-cta a, .zones .class-row) {
+.page-centro :is(.btn, .tt-tab, .burger, .hero2__where-go, .zones .class-row) {
   border-radius: var(--r-control);
 }
 

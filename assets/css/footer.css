@@ -104,21 +104,12 @@
   border-top: 1px solid var(--line-light);
   gap: 8px;
 }
-.mobile-cta a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: transform 0.15s var(--ease);
+.mobile-cta .glossy-btn {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: 52px;
 }
-.mobile-cta a:active { transform: scale(0.96); }
-.mobile-cta__main { flex: 1; background: var(--accent); color: var(--ink); }
-.mobile-cta__call { flex: none; padding-inline: 18px; border: 1px solid var(--line-light); color: var(--bone); }
 
 @media (max-width: 640px) {
   .footer__col a,

@@ -150,24 +150,46 @@ body.menu-open .nav__sister { opacity: 0; pointer-events: none; }
 .cta-band .btn { flex: none; }
 .cta-band .btn:hover { background: var(--bone); border-color: var(--bone); color: var(--ink); }
 
-/* Escritorio: cada sección = 1 pantalla exacta.
-   El nav va superpuesto: no se resta de la altura ni se reserva con scroll-margin;
-   el padding-top deja el contenido bajo la barra. Al ir a #sección, el top
-   de la sección alinea con el viewport y llena justo 100svh. */
+/* Escritorio: cada sección = 1 pantalla. Sin overscroll contain: si no, el
+   gesto se queda atrapado dentro de la sección y la página no scrollea. */
 @media (min-width: 901px) {
   .page-centro :is(.centro, .zones, .coaches, .schedule, .pricing, .contact) {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: safe center;
     box-sizing: border-box;
-    min-height: 100svh;
-    padding-top: calc(var(--nav-h) + clamp(20px, 2.5vw, 36px));
-    padding-bottom: clamp(20px, 2.5vw, 36px);
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    padding-top: calc(var(--nav-h) + clamp(16px, 2.5vw, 36px));
+    padding-bottom: clamp(16px, 2.5vw, 36px);
+    overflow-x: hidden;
+    overflow-y: auto;
     scroll-margin-top: 0;
+  }
+  @supports not (height: 100dvh) {
+    .page-centro :is(.centro, .zones, .coaches, .schedule, .pricing, .contact) {
+      height: 100svh;
+      min-height: 100svh;
+      max-height: 100svh;
+    }
   }
 }
 
 @media (max-width: 900px) {
+  /* Móvil: al menos 1 pantalla, sin max-height ni scroll interno (rompe el scroll de página). */
+  .page-centro :is(.centro, .zones, .coaches, .schedule, .pricing, .contact) {
+    box-sizing: border-box;
+    min-height: 100dvh;
+    padding-top: calc(var(--nav-h) + clamp(16px, 2.5vw, 36px));
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px) + 12px);
+    scroll-margin-top: 0;
+  }
+  @supports not (height: 100dvh) {
+    .page-centro :is(.centro, .zones, .coaches, .schedule, .pricing, .contact) {
+      min-height: 100svh;
+    }
+  }
   .nav__sister { display: none; }
   /* Zonas en móvil: miniatura grande en cada fila (no hay foto de vista previa) */
   .zones .classes__list > li::after {

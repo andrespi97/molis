@@ -1,18 +1,27 @@
-/* ---------- Cursiva artística (Molis 2.0) ----------
-   Solo el «2.0» del título del hero va en Alex Brush.
-   «Molis» y el resto de titulares conservan Anton. */
+/* ---------- Cursiva / display del «2.0» (Molis 2.0) ----------
+   Prueba: DSEG7 Classic Bold (SIL OFL 1.1, keshikan).
+   Antes: Alex Brush. Conservamos Anton en «Molis» y el resto. */
+
+@font-face {
+  font-family: "DSEG7 Classic";
+  src: url("../fonts/dseg/DSEG7Classic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 .page-centro {
-  --font-script: "Alex Brush", "Snell Roundhand", cursive;
+  --font-script: "DSEG7 Classic", "Alex Brush", cursive;
 }
 
 .page-centro .hero2__name em {
   font-family: var(--font-script);
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
   text-transform: none;
-  letter-spacing: 0;
-  font-size: 1.42em;
-  line-height: 0;
-  padding-left: 0.05em;
+  letter-spacing: 0.02em;
+  font-size: 0.72em;
+  line-height: 0.85;
+  padding-left: 0.12em;
+  vertical-align: 0.08em;
 }

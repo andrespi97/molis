@@ -138,11 +138,9 @@ p { text-wrap: pretty; }
 .section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 
 /* Nav fixed: en móvil/otras páginas reservamos hueco al saltar a #id.
-   En Molis 2.0 escritorio las secciones son 100svh y el offset va en padding. */
+   En Molis 2.0 las secciones son 100dvh y el offset va en padding. */
 html { scroll-padding-top: var(--nav-h); }
-@media (min-width: 901px) {
-  html:has(body.page-centro) { scroll-padding-top: 0; }
-}
+html:has(body.page-centro) { scroll-padding-top: 0; }
 
 .theme-dark {
   background: var(--ink);
