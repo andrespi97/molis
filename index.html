@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400..700&family=Inter+Tight:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261218y">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261218z">
   <script>document.documentElement.classList.replace('no-js','js');</script>
   <!-- JSON-LD mínimo: sin dirección ni horario hasta tener los datos reales de Molis 2.0 -->
   <script type="application/ld+json">
@@ -316,6 +316,27 @@
     <a class="cta mobile-cta__main" data-trial href="https://wa.me/34618730768">Clase gratis</a>
     <a class="cta mobile-cta__call" href="tel:+34618730768">Llamar</a>
   </div>
+  <aside class="hero-tune" data-hero-tune hidden>
+    <label>Descripción <output data-hero-tune-out>31 px</output></label>
+    <input type="range" min="18" max="48" step="1" value="31" data-hero-tune-range aria-label="Tamaño de la descripción">
+  </aside>
+  <script>
+    (() => {
+      const panel = document.querySelector("[data-hero-tune]");
+      const what = document.querySelector(".hero3__what");
+      if (!panel || !what || !new URLSearchParams(location.search).has("talla")) return;
+      const range = panel.querySelector("[data-hero-tune-range]");
+      const out = panel.querySelector("[data-hero-tune-out]");
+      const apply = (n) => {
+        document.documentElement.style.setProperty("--hero-desc", n + "px");
+        range.value = n;
+        out.textContent = n + " px";
+      };
+      panel.hidden = false;
+      apply(Math.round(parseFloat(getComputedStyle(what).fontSize)));
+      range.addEventListener("input", () => apply(range.value));
+    })();
+  </script>
   <script type="module" src="assets/js/app.js?v=hero-video-6"></script>
 </body>
 </html>
