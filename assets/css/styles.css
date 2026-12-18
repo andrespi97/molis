@@ -3,24 +3,24 @@
    Índice de módulos. El orden importa: es el orden de cascada.
    ========================================================= */
 
-@import url("base.css?v=20261218z");        /* tokens, reset, tipografía, botones */
-@import url("nav.css?v=20261218z");         /* navegación, menú móvil y parallax */
-@import url("hero.css?v=20261218z");        /* hero y marquesina (Molis 1.0) */
-@import url("hero-2.css?v=20261218z");      /* botón glossy (CTA móvil); restos del hero con vídeo */
-@import url("hero-3.css?v=20261218z");      /* hero de Molis 2.0: grotesk y píldoras */
-@import url("manifesto.css?v=20261218z");   /* manifiesto */
-@import url("classes.css?v=20261218z");     /* clases */
-@import url("coaches.css?v=20261218z");     /* coaches */
-@import url("schedule.css?v=20261218z");    /* horarios */
-@import url("pricing.css?v=20261218z");     /* tarifas */
-@import url("band.css?v=20261218z");        /* banda a sangre */
-@import url("live.css?v=20261218z");        /* reels y galería */
-@import url("contact.css?v=20261218z");     /* contacto */
-@import url("center.css?v=20261218z");      /* página de centro: cifras, zonas, banda final */
-@import url("footer.css?v=20261218z");      /* footer y CTA móvil */
-@import url("legal.css?v=20261218z");       /* páginas legales */
-@import url("motion.css?v=20261218z");      /* reveals */
-@import url("responsive.css?v=20261218z");  /* media queries y motion reducido */
-@import url("frost.css?v=20261218z");       /* tarjetas esmeriladas (Molis 2.0) */
-@import url("radius.css?v=20261218z");      /* esquinas redondeadas (Molis 2.0) */
-@import url("script.css?v=20261218z");      /* cursiva artística (Molis 2.0) */
+@import url("base.css?v=20261218zz");        /* tokens, reset, tipografía, botones */
+@import url("nav.css?v=20261218zz");         /* navegación, menú móvil y parallax */
+@import url("hero.css?v=20261218zz");        /* hero y marquesina (Molis 1.0) */
+@import url("hero-2.css?v=20261218zz");      /* botón glossy (CTA móvil); restos del hero con vídeo */
+@import url("hero-3.css?v=20261218zz");      /* hero de Molis 2.0: grotesk y píldoras */
+@import url("manifesto.css?v=20261218zz");   /* manifiesto */
+@import url("classes.css?v=20261218zz");     /* clases */
+@import url("coaches.css?v=20261218zz");     /* coaches */
+@import url("schedule.css?v=20261218zz");    /* horarios */
+@import url("pricing.css?v=20261218zz");     /* tarifas */
+@import url("band.css?v=20261218zz");        /* banda a sangre */
+@import url("live.css?v=20261218zz");        /* reels y galería */
+@import url("contact.css?v=20261218zz");     /* contacto */
+@import url("center.css?v=20261218zz");      /* página de centro: cifras, zonas, banda final */
+@import url("footer.css?v=20261218zz");      /* footer y CTA móvil */
+@import url("legal.css?v=20261218zz");       /* páginas legales */
+@import url("motion.css?v=20261218zz");      /* reveals */
+@import url("responsive.css?v=20261218zz");  /* media queries y motion reducido */
+@import url("frost.css?v=20261218zz");       /* tarjetas esmeriladas (Molis 2.0) */
+@import url("radius.css?v=20261218zz");      /* esquinas redondeadas (Molis 2.0) */
+@import url("script.css?v=20261218zz");      /* cursiva artística (Molis 2.0) */
