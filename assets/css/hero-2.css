@@ -72,8 +72,8 @@
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(180deg, rgba(11, 11, 11, 0.7) 0%, rgba(11, 11, 11, 0.1) 24%, rgba(11, 11, 11, 0.25) 50%, rgba(11, 11, 11, 0.88) 100%),
-    linear-gradient(90deg, rgba(11, 11, 11, 0.55) 0%, rgba(11, 11, 11, 0) 60%);
+    linear-gradient(180deg, color-mix(in srgb, var(--color-secondary) 70%, transparent) 0%, color-mix(in srgb, var(--color-secondary) 10%, transparent) 24%, color-mix(in srgb, var(--color-secondary) 25%, transparent) 50%, color-mix(in srgb, var(--color-secondary) 88%, transparent) 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-secondary) 55%, transparent) 0%, color-mix(in srgb, var(--color-secondary) 0%, transparent) 60%);
 }
 
 .hero2__inner {
@@ -97,8 +97,8 @@
   letter-spacing: -0.02em;
   text-transform: uppercase;
   text-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.35),
-    0 10px 32px rgba(0, 0, 0, 0.5);
+    0 1px 2px color-mix(in srgb, var(--color-secondary) 35%, transparent),
+    0 10px 32px color-mix(in srgb, var(--color-secondary) 50%, transparent);
 }
 .hero2__name em { color: var(--accent); }
 /* Columna derecha: mismo alto que el título Molis 2.0 */
@@ -120,7 +120,7 @@
   padding: 1px;
   border: none;
   border-radius: var(--r-card, 20px);
-  background: #c93a0c;
+  background: var(--accent-ink);
   box-shadow: 0 1px 2px rgba(160, 40, 8, 0.4);
   color: #fff;
   text-decoration: none;
@@ -138,10 +138,10 @@
   border-radius: calc(var(--r-card, 20px) - 1px);
   background: linear-gradient(
     180deg,
-    #ff8a52 0%,
-    #ff6f34 32%,
-    #f05a22 70%,
-    #d9440f 100%
+    color-mix(in srgb, var(--color-primary) 62%, white) 0%,
+    color-mix(in srgb, var(--color-primary) 82%, white) 32%,
+    var(--accent) 70%,
+    color-mix(in srgb, var(--color-primary) 78%, var(--color-secondary)) 100%
   );
 }
 .glossy-btn__face::before {
@@ -228,7 +228,7 @@
   width: 100%;
   padding: 20px 22px;
   text-align: center;
-  background: rgba(11, 11, 11, 0.72);
+  background: color-mix(in srgb, var(--color-secondary) 72%, transparent);
   border: 1px solid var(--line-light);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -269,13 +269,13 @@
   border: 1px solid var(--line-light);
   border-bottom: 1px solid var(--line-light);
   border-radius: var(--r-control, 10px);
-  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, white 10%, transparent);
   font-size: 1.15rem;
   line-height: 1;
   letter-spacing: 0;
 }
 .hero2__where-go:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: color-mix(in srgb, white 18%, transparent);
   border-color: var(--accent);
   color: var(--accent);
 }

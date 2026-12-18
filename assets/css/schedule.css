@@ -3,16 +3,16 @@
    Móvil (≤640px): pestañas por día con la lista de ese día. */
 .schedule {
   background: var(--paper);
-  --c-wod: #e2531c;
-  --c-cross: #e2531c;
+  --c-wod: var(--color-primary);
+  --c-cross: var(--color-primary);
   --c-fullbody: #2456d6;
   --c-hyfit: #1e8a5a;
   --c-mobility: #0d7c86;
   --c-haltero: #b07d00;
   --c-jiu-jitsu: #1d1c1a;
-  --c-cross-training: #e2531c;
+  --c-cross-training: var(--color-primary);
   --c-brazilian-jiu-jitsu: #1d1c1a;
-  --c-open-box: #6f695f;
+  --c-open-box: var(--muted);
 }
 .schedule__top {
   display: grid;
@@ -22,7 +22,7 @@
   margin-bottom: clamp(22px, 3vw, 36px);
 }
 .schedule__intro { max-width: 46ch; justify-self: end; }
-.schedule__intro p { font-size: 16.5px; line-height: 1.6; color: #45413a; }
+.schedule__intro p { font-size: 16.5px; line-height: 1.6; color: var(--text); }
 
 .schedule__foot {
   display: flex;
@@ -55,7 +55,7 @@
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #3d3a34;
+  color: var(--text);
 }
 .tt-legend li { display: inline-flex; align-items: center; gap: 8px; }
 .tt-legend li::before {
@@ -100,7 +100,7 @@
   vertical-align: middle;
 }
 .tt-matrix tbody tr { border-bottom: 1px solid var(--line); }
-.tt-matrix tbody tr.is-today { background: rgba(240, 90, 34, 0.08); }
+.tt-matrix tbody tr.is-today { background: color-mix(in srgb, var(--color-primary) 8%, transparent); }
 .tt-matrix tbody tr.is-today th { color: var(--accent-ink); padding-left: 8px; }
 .tt-today {
   display: block;
@@ -122,7 +122,7 @@
   gap: 6px;
   padding: 5px 7px;
   border-left: 3px solid var(--c);
-  background: color-mix(in srgb, var(--c) 10%, #fbfaf7);
+  background: color-mix(in srgb, var(--c) 10%, var(--bone));
   border-radius: 2px;
 }
 .tt-chip + .tt-chip { margin-top: 4px; }
@@ -139,10 +139,10 @@
   font-family: var(--font-mono);
   font-size: 10px;
   font-style: normal;
-  color: #3d3a34;
+  color: var(--text);
   white-space: nowrap;
 }
-.tt-chip--open { border-left-style: dashed; background: transparent; outline: 1px dashed rgba(11, 11, 11, 0.25); }
+.tt-chip--open { border-left-style: dashed; background: transparent; outline: 1px dashed color-mix(in srgb, var(--color-secondary) 25%, transparent); }
 
 /* Pestañas (solo móvil) */
 .tt-tabs { display: none; }
@@ -216,8 +216,8 @@
 }
 .tt-now i { position: absolute; top: -4px; left: -3.5px; }
 @keyframes nowPulse {
-  0% { box-shadow: 0 0 0 0 rgba(240, 90, 34, 0.55); }
-  70%, 100% { box-shadow: 0 0 0 9px rgba(240, 90, 34, 0); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--color-primary) 0%, transparent); }
 }
 .tt-matrix td.is-past .tt-chip,
 .tt-day li.is-past { opacity: 0.42; }

@@ -22,7 +22,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 58%, rgba(11, 11, 11, 0.72) 100%);
+  background: linear-gradient(180deg, transparent 58%, color-mix(in srgb, var(--color-secondary) 72%, transparent) 100%);
   pointer-events: none;
 }
 .live__stage::after {
@@ -31,7 +31,7 @@
   inset: 0 0 auto;
   height: 46%;
   z-index: 2;
-  background: linear-gradient(180deg, rgba(11, 11, 11, 0.86) 0%, rgba(11, 11, 11, 0.4) 38%, transparent 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-secondary) 86%, transparent) 0%, color-mix(in srgb, var(--color-secondary) 40%, transparent) 38%, transparent 100%);
   pointer-events: none;
 }
 .live__overlay {
@@ -59,7 +59,7 @@
   max-width: 36ch;
   font-size: 17px;
   line-height: 1.6;
-  color: #ded8cc;
+  color: var(--bone-dim);
 }
 .live__copy .link-arrow {
   margin-top: 22px;
@@ -88,8 +88,8 @@
   right: 10px;
   z-index: 2;
   padding: 7px 10px;
-  border: 1px solid rgba(242, 239, 232, 0.35);
-  background: rgba(11, 11, 11, 0.45);
+  border: 1px solid color-mix(in srgb, var(--color-ground) 35%, transparent);
+  background: color-mix(in srgb, var(--color-secondary) 45%, transparent);
   color: var(--bone);
   font-family: var(--font-mono);
   font-size: 11px;

@@ -9,7 +9,7 @@ export function initNav() {
   const progressBar = $("#progressBar");
   // Molis 2.0: mientras la nav está encima de una zona oscura (hero de vídeo,
   // zonas, tarifas, footer) va en cristal oscuro; si no, en cristal claro.
-  const darkZones = document.body.classList.contains("page-centro") ? $$(".hero2, .zones, .theme-dark, .footer") : [];
+  const darkZones = document.body.classList.contains("page-centro") ? $$(".hero3, .hero2, .zones, .coaches, .theme-dark, .footer") : [];
 
   const onScroll = () => {
     const y = window.scrollY;

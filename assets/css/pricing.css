@@ -25,7 +25,7 @@
   justify-self: end;
   font-size: 16px;
   line-height: 1.6;
-  color: #b9b3a7;
+  color: var(--bone-dim);
 }
 
 .plans {
@@ -46,7 +46,7 @@
 }
 .plan:hover { background: var(--ink-soft); }
 .plan--featured { background: var(--bone); color: var(--ink); }
-.plan--featured:hover { background: #f9f6f0; }
+.plan--featured:hover { background: var(--paper-hover); }
 .plan__badge {
   position: absolute;
   top: 0;
@@ -102,11 +102,11 @@
   margin: 24px 0 28px;
   font-size: 15px;
   line-height: 1.5;
-  color: #c6c0b4;
+  color: var(--bone-dim);
 }
-.plan--featured ul { color: #3f3b35; }
+.plan--featured ul { color: var(--text); }
 .plan--featured .plan__head p,
-.plan--featured .price small { color: #4f4a42; }
+.plan--featured .price small { color: var(--text-soft); }
 .plan li { position: relative; padding-left: 18px; }
 .plan li::before {
   content: "+";
@@ -151,7 +151,7 @@
   font-size: 13px;
   letter-spacing: 0;
   text-transform: none;
-  color: #b9b3a7;
+  color: var(--bone-dim);
 }
 .extras strong { font-family: var(--font-display); font-size: 20px; font-weight: 400; line-height: 1; }
 .pricing__note {

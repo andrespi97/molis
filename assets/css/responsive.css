@@ -4,7 +4,6 @@
 
 @media (max-width: 1180px) {
   .nav__phone { display: none; }
-  .class-row__meta { display: none; }
   .class-row { grid-template-columns: 30px minmax(0, 1fr) 20px; }
   .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .plan { min-height: 0; }
@@ -20,7 +19,6 @@
   .hero__name { font-size: clamp(2.8rem, 7.8vw, 5.8rem); }
   .hero__desc { max-width: 30ch; }
 
-  .class-row__meta { display: none; }
   .class-row { grid-template-columns: 30px minmax(0, 1fr) 20px; }
 
   .contact__copy { grid-column: 1 / 7; }
@@ -264,7 +262,7 @@
   }
 
   .contact__info { grid-template-columns: 1fr; }
-  .contact__card { box-shadow: 5px 5px 0 rgba(11, 11, 11, 0.08); padding: 24px 20px; }
+  .contact__card { box-shadow: 5px 5px 0 color-mix(in srgb, var(--color-secondary) 8%, transparent); padding: 24px 20px; }
 
   .footer__top { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
   .footer__bottom { justify-content: flex-start; }

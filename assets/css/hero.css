@@ -62,13 +62,13 @@
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(11, 11, 11, 0.78) 0%, rgba(11, 11, 11, 0.08) 26%, rgba(11, 11, 11, 0.18) 48%, rgba(11, 11, 11, 0.78) 80%, rgba(11, 11, 11, 0.96) 100%),
-    linear-gradient(90deg, rgba(11, 11, 11, 0.35) 0%, rgba(11, 11, 11, 0) 70%);
+    linear-gradient(180deg, color-mix(in srgb, var(--color-secondary) 78%, transparent) 0%, color-mix(in srgb, var(--color-secondary) 8%, transparent) 26%, color-mix(in srgb, var(--color-secondary) 18%, transparent) 48%, color-mix(in srgb, var(--color-secondary) 78%, transparent) 80%, color-mix(in srgb, var(--color-secondary) 96%, transparent) 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-secondary) 35%, transparent) 0%, color-mix(in srgb, var(--color-secondary) 0%, transparent) 70%);
 }
 .hero__side--gym::after {
   background:
-    linear-gradient(180deg, rgba(11, 11, 11, 0.78) 0%, rgba(11, 11, 11, 0.08) 26%, rgba(11, 11, 11, 0.18) 48%, rgba(11, 11, 11, 0.78) 80%, rgba(11, 11, 11, 0.96) 100%),
-    linear-gradient(270deg, rgba(11, 11, 11, 0.35) 0%, rgba(11, 11, 11, 0) 70%);
+    linear-gradient(180deg, color-mix(in srgb, var(--color-secondary) 78%, transparent) 0%, color-mix(in srgb, var(--color-secondary) 8%, transparent) 26%, color-mix(in srgb, var(--color-secondary) 18%, transparent) 48%, color-mix(in srgb, var(--color-secondary) 78%, transparent) 80%, color-mix(in srgb, var(--color-secondary) 96%, transparent) 100%),
+    linear-gradient(270deg, color-mix(in srgb, var(--color-secondary) 35%, transparent) 0%, color-mix(in srgb, var(--color-secondary) 0%, transparent) 70%);
 }
 .hero__side-body {
   position: relative;
@@ -87,7 +87,7 @@
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #cdc7ba;
+  color: var(--bone-dim);
 }
 .hero__kicker b { font-weight: 500; color: var(--accent); }
 .hero__name {
@@ -106,7 +106,7 @@
   margin-top: clamp(12px, 2vh, 20px);
   font-size: clamp(15px, 1.05vw, 17px);
   line-height: 1.5;
-  color: #ded8cd;
+  color: var(--bone-dim);
 }
 .hero__link {
   margin-top: clamp(16px, 2.4vh, 26px);
@@ -119,7 +119,7 @@
   position: relative;
   z-index: 4;
   border-top: 1px solid var(--line-light);
-  background: rgba(11, 11, 11, 0.94);
+  background: color-mix(in srgb, var(--color-secondary) 94%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
@@ -146,7 +146,7 @@
   font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #b6b0a5;
+  color: var(--muted-on-dark);
   white-space: nowrap;
 }
 
@@ -205,7 +205,7 @@
 }
 .hero__seam polyline {
   fill: none;
-  stroke: rgba(242, 239, 232, 0.6);
+  stroke: color-mix(in srgb, var(--color-ground) 60%, transparent);
   stroke-width: 1.2;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -223,14 +223,14 @@
 }
 .hero__side--gym::after {
   background:
-    linear-gradient(180deg, rgba(242, 239, 232, 0.4) 0%, rgba(242, 239, 232, 0) 28%, rgba(242, 239, 232, 0) 52%, rgba(242, 239, 232, 0.9) 84%, rgba(242, 239, 232, 0.96) 100%),
-    linear-gradient(270deg, rgba(242, 239, 232, 0.3) 0%, rgba(242, 239, 232, 0) 70%);
+    linear-gradient(180deg, color-mix(in srgb, var(--color-ground) 40%, transparent) 0%, color-mix(in srgb, var(--color-ground) 0%, transparent) 28%, color-mix(in srgb, var(--color-ground) 0%, transparent) 52%, color-mix(in srgb, var(--color-ground) 90%, transparent) 84%, color-mix(in srgb, var(--color-ground) 96%, transparent) 100%),
+    linear-gradient(270deg, color-mix(in srgb, var(--color-ground) 30%, transparent) 0%, color-mix(in srgb, var(--color-ground) 0%, transparent) 70%);
 }
-.hero__side--gym .hero__kicker { color: #3a3731; }
+.hero__side--gym .hero__kicker { color: var(--text); }
 .hero__side--gym .hero__name { color: var(--ink); }
-.hero__side--gym .hero__desc { color: #1c1b19; }
+.hero__side--gym .hero__desc { color: var(--ink); }
 .hero__side--gym .hero__link {
-  border-color: rgba(11, 11, 11, 0.22);
+  border-color: color-mix(in srgb, var(--color-secondary) 22%, transparent);
   color: var(--ink);
 }
 
@@ -250,8 +250,8 @@
 .hero__split--single .hero__side--box { clip-path: none; }
 .hero__split--single .hero__side::after {
   background:
-    linear-gradient(180deg, rgba(11, 11, 11, 0.7) 0%, rgba(11, 11, 11, 0.05) 28%, rgba(11, 11, 11, 0.2) 52%, rgba(11, 11, 11, 0.9) 100%),
-    linear-gradient(90deg, rgba(11, 11, 11, 0.5) 0%, rgba(11, 11, 11, 0) 60%);
+    linear-gradient(180deg, color-mix(in srgb, var(--color-secondary) 70%, transparent) 0%, color-mix(in srgb, var(--color-secondary) 5%, transparent) 28%, color-mix(in srgb, var(--color-secondary) 20%, transparent) 52%, color-mix(in srgb, var(--color-secondary) 90%, transparent) 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-secondary) 50%, transparent) 0%, color-mix(in srgb, var(--color-secondary) 0%, transparent) 60%);
 }
 .hero__split--single .hero__side-body { max-width: 40rem; }
 .hero__split--single .hero__desc { min-height: 0; }

@@ -4,19 +4,40 @@
    ========================================================= */
 
 :root {
-  --ink: #0b0b0b;
-  --ink-soft: #151513;
-  --bone: #f2efe8;
-  --paper: #e7e2d7;
-  --accent: #f05a22;
-  --accent-ink: #b8330c;
-  --muted: #655f56;
-  --line: rgba(11, 11, 11, 0.16);
-  --line-light: rgba(242, 239, 232, 0.18);
+  /* Estética. Para retocar la página, cambia solo este bloque.
+     Una fuente: repite la misma en --font-1, --font-2 y --font-3.
+     Dos: iguala --font-2 y --font-3. */
+  --color-primary: #f05a22;
+  --color-secondary: #0b0b0b;
+  --color-ground: #f2efe8;
 
-  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
-  --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "Google Sans Flex", "Inter Tight", system-ui, sans-serif;
+  --font-1: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-2: "Geist", "Inter Tight", system-ui, sans-serif;
+  --font-3: "Inter Tight", system-ui, sans-serif;
+
+  --font-display: var(--font-1);
+  --font-ui: var(--font-2);
+  --font-text: var(--font-3);
+  --font-sans: var(--font-text);
+  --font-mono: var(--font-ui);
+  --font-hero: var(--font-ui);
+
+  --ink: var(--color-secondary);
+  --bone: var(--color-ground);
+  --accent: var(--color-primary);
+  --on-accent: var(--color-secondary);
+  --ink-soft: color-mix(in srgb, var(--color-secondary) 94%, var(--color-ground));
+  --paper: color-mix(in srgb, var(--color-ground) 94%, var(--color-secondary));
+  --paper-hover: color-mix(in srgb, var(--color-ground) 88%, var(--color-secondary));
+  --accent-ink: color-mix(in srgb, var(--color-primary) 72%, var(--color-secondary));
+  --accent-hover: color-mix(in srgb, var(--color-primary) 86%, white);
+  --text: color-mix(in srgb, var(--color-secondary) 72%, var(--color-ground));
+  --text-soft: color-mix(in srgb, var(--color-secondary) 55%, var(--color-ground));
+  --muted: color-mix(in srgb, var(--color-secondary) 42%, var(--color-ground));
+  --muted-on-dark: color-mix(in srgb, var(--color-ground) 58%, var(--color-secondary));
+  --bone-dim: color-mix(in srgb, var(--color-ground) 78%, var(--color-secondary));
+  --line: color-mix(in srgb, var(--color-secondary) 16%, transparent);
+  --line-light: color-mix(in srgb, var(--color-ground) 18%, transparent);
 
   --nav-h: 78px;
   --gutter: clamp(20px, 4vw, 60px);
@@ -145,7 +166,8 @@ html:has(body.page-centro) { scroll-padding-top: 0; }
 .theme-dark {
   background: var(--ink);
   color: var(--bone);
-  --muted: #979186;
+  --muted: var(--muted-on-dark);
+  --text: var(--bone-dim);
   --line: var(--line-light);
 }
 
@@ -240,7 +262,7 @@ html:has(body.page-centro) { scroll-padding-top: 0; }
 .btn--accent:hover { background: var(--ink); border-color: var(--ink); color: var(--bone); }
 .btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); border-color: var(--line); }
 .btn--ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--bone); }
-.theme-dark .btn--ghost { --btn-fg: var(--bone); border-color: rgba(242, 239, 232, 0.3); }
+.theme-dark .btn--ghost { --btn-fg: var(--bone); border-color: color-mix(in srgb, var(--color-ground) 30%, transparent); }
 .theme-dark .btn--ghost:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
 .btn--light { --btn-bg: var(--ink); --btn-fg: var(--bone); border-color: var(--ink); }
 .btn--light:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }

@@ -3,23 +3,24 @@
    Índice de módulos. El orden importa: es el orden de cascada.
    ========================================================= */
 
-@import url("base.css");        /* tokens, reset, tipografía, botones */
-@import url("nav.css");         /* navegación, menú móvil y parallax */
-@import url("hero.css");        /* hero y marquesina (Molis 1.0) */
-@import url("hero-2.css");      /* hero con vídeo (Molis 2.0) */
-@import url("manifesto.css");   /* manifiesto */
-@import url("classes.css");     /* clases */
-@import url("coaches.css");     /* coaches */
-@import url("schedule.css");    /* horarios */
-@import url("pricing.css");     /* tarifas */
-@import url("band.css");        /* banda a sangre */
-@import url("live.css");        /* reels y galería */
-@import url("contact.css");     /* contacto */
-@import url("center.css");      /* página de centro: cifras, zonas, banda final */
-@import url("footer.css");      /* footer y CTA móvil */
-@import url("legal.css");       /* páginas legales */
-@import url("motion.css");      /* reveals */
-@import url("responsive.css");  /* media queries y motion reducido */
-@import url("frost.css");       /* tarjetas esmeriladas (Molis 2.0) */
-@import url("radius.css");      /* esquinas redondeadas (Molis 2.0) */
-@import url("script.css");      /* cursiva artística (Molis 2.0) */
+@import url("base.css?v=20261218x");        /* tokens, reset, tipografía, botones */
+@import url("nav.css?v=20261218x");         /* navegación, menú móvil y parallax */
+@import url("hero.css?v=20261218x");        /* hero y marquesina (Molis 1.0) */
+@import url("hero-2.css?v=20261218x");      /* botón glossy (CTA móvil); restos del hero con vídeo */
+@import url("hero-3.css?v=20261218x");      /* hero de Molis 2.0: grotesk y píldoras */
+@import url("manifesto.css?v=20261218x");   /* manifiesto */
+@import url("classes.css?v=20261218x");     /* clases */
+@import url("coaches.css?v=20261218x");     /* coaches */
+@import url("schedule.css?v=20261218x");    /* horarios */
+@import url("pricing.css?v=20261218x");     /* tarifas */
+@import url("band.css?v=20261218x");        /* banda a sangre */
+@import url("live.css?v=20261218x");        /* reels y galería */
+@import url("contact.css?v=20261218x");     /* contacto */
+@import url("center.css?v=20261218x");      /* página de centro: cifras, zonas, banda final */
+@import url("footer.css?v=20261218x");      /* footer y CTA móvil */
+@import url("legal.css?v=20261218x");       /* páginas legales */
+@import url("motion.css?v=20261218x");      /* reveals */
+@import url("responsive.css?v=20261218x");  /* media queries y motion reducido */
+@import url("frost.css?v=20261218x");       /* tarjetas esmeriladas (Molis 2.0) */
+@import url("radius.css?v=20261218x");      /* esquinas redondeadas (Molis 2.0) */
+@import url("script.css?v=20261218x");      /* cursiva artística (Molis 2.0) */

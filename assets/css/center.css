@@ -5,6 +5,11 @@
 /* Logo geométrico de Molis 2.0: sin recorte circular (las orejas llegan a las esquinas).
    Sobre fondo oscuro va en una placa hueso, porque el trazo del jabalí es negro. */
 .logo__mark--geo { border-radius: 0; object-fit: contain; }
+.page-centro .nav.is-on-dark .logo__mark--geo {
+  padding: 4px;
+  background: var(--bone);
+  border-radius: 8px;
+}
 .logo--footer .logo__mark--geo { padding: 5px; background: var(--bone); border-radius: 10px; }
 
 /* Enlace al otro centro en el nav */
@@ -24,7 +29,7 @@
 .nav__sister span { transition: transform 0.3s var(--ease); }
 .nav__sister:hover { color: var(--accent-ink); }
 .nav__sister:hover span { transform: translate(2px, -2px); }
-.nav--hero:not(.is-stuck) .nav__sister { color: #cdc7ba; }
+.nav--hero:not(.is-stuck) .nav__sister { color: var(--bone-dim); }
 .nav--hero:not(.is-stuck) .nav__sister:hover { color: var(--accent); }
 body.menu-open .nav__sister { opacity: 0; pointer-events: none; }
 .menu__sister { font-family: var(--font-mono); color: var(--accent); }
@@ -51,8 +56,10 @@ body.menu-open .nav__sister { opacity: 0; pointer-events: none; }
   margin-top: clamp(18px, 2.4vw, 28px);
   font-size: 17px;
   line-height: 1.6;
-  color: #45413a;
+  color: var(--text);
 }
+/* El hero ya lleva el botón. Este solo aparece en el giro. */
+.centro .cta { display: none; }
 .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -84,7 +91,7 @@ body.menu-open .nav__sister { opacity: 0; pointer-events: none; }
 .stats dd small { margin-left: 6px; font-size: 0.42em; letter-spacing: 0; }
 
 /* Zonas: reutiliza el listado de clases sobre fondo oscuro */
-.zones { background: var(--ink); color: var(--bone); --muted: #979186; --line: var(--line-light); }
+.zones { background: var(--ink); color: var(--bone); --muted: var(--muted-on-dark); --line: var(--line-light); }
 /* La foto de la zona cubre la mitad izquierda de la sección y se desvanece hacia el listado (escritorio) */
 @media (min-width: 901px) {
   .zones { position: relative; overflow: hidden; isolation: isolate; }
@@ -93,26 +100,28 @@ body.menu-open .nav__sister { opacity: 0; pointer-events: none; }
     position: absolute; inset: 0 auto 0 0; z-index: -1;
     width: 62%; height: auto;
     background: var(--ink-soft);
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 45%, rgba(0, 0, 0, 0.55) 75%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0%, #000 45%, rgba(0, 0, 0, 0.55) 75%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 45%, color-mix(in srgb, var(--color-secondary) 55%, transparent) 75%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 45%, color-mix(in srgb, var(--color-secondary) 55%, transparent) 75%, transparent 100%);
   }
   .zones .classes__preview::after {
     background:
-      linear-gradient(90deg, rgba(11, 11, 11, 0.5) 0%, rgba(11, 11, 11, 0.2) 60%, transparent 100%),
-      linear-gradient(180deg, rgba(11, 11, 11, 0.35), transparent 30%, transparent 70%, rgba(11, 11, 11, 0.5));
+      linear-gradient(90deg, color-mix(in srgb, var(--color-secondary) 50%, transparent) 0%, color-mix(in srgb, var(--color-secondary) 20%, transparent) 60%, transparent 100%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-secondary) 35%, transparent), transparent 30%, transparent 70%, color-mix(in srgb, var(--color-secondary) 50%, transparent));
   }
   .zones .classes__preview-label { left: clamp(20px, 4vw, 56px); bottom: 20px; }
 }
 .zones .class-row:hover,
 .zones .class-row:focus-visible { background: var(--bone); color: var(--ink); }
 .zones .class-row:hover .class-row__meta,
-.zones .class-row:focus-visible .class-row__meta { color: var(--muted); }
+.zones .class-row:focus-visible .class-row__meta,
+.zones .class-row:hover .class-row__desc,
+.zones .class-row:focus-visible .class-row__desc { color: var(--muted); }
 .zones .classes__intro p {
   max-width: 44ch;
   margin-top: 16px;
   font-size: 16.5px;
   line-height: 1.6;
-  color: #b9b3a7;
+  color: var(--bone-dim);
 }
 
 /* Ubicación: tarjeta de clase gratis */
@@ -174,6 +183,21 @@ body.menu-open .nav__sister { opacity: 0; pointer-events: none; }
       max-height: 100svh;
     }
   }
+  /* Tarifas y clases crecen con el contenido: el scroll interno (y la foto
+     de fondo ampliada) se comía la rueda y la página no bajaba. */
+  .page-centro :is(.pricing, .zones) {
+    height: auto;
+    min-height: 100dvh;
+    max-height: none;
+    overflow: hidden;
+  }
+  .page-centro .coaches {
+    display: block;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 0;
+    overflow: hidden;
+  }
 }
 
 @media (max-width: 900px) {
@@ -185,12 +209,19 @@ body.menu-open .nav__sister { opacity: 0; pointer-events: none; }
     padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px) + 12px);
     scroll-margin-top: 0;
   }
+  .page-centro .coaches {
+    min-height: 0;
+    padding: 0 0 calc(72px + env(safe-area-inset-bottom, 0px));
+    overflow: hidden;
+  }
+  .page-centro :is(.pricing, .zones) { overflow: hidden; }
   @supports not (height: 100dvh) {
     .page-centro :is(.centro, .zones, .coaches, .schedule, .pricing, .contact) {
       min-height: 100svh;
     }
   }
   .nav__sister { display: none; }
+  .centro .cta { display: inline-flex; }
   /* Zonas en móvil: miniatura grande en cada fila (no hay foto de vista previa) */
   .zones .classes__list > li::after {
     display: block;
@@ -255,16 +286,31 @@ body.menu-open .nav__sister { opacity: 0; pointer-events: none; }
     justify-self: start;
   }
   .centro .btn,
+  .centro .cta,
   .cta-band .btn { width: 100%; justify-content: center; }
-  .zones .class-row { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .zones .classes__list > li::after { display: none; }
+  .zones .class-row,
+  .zones .class-row:hover {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    grid-template-areas: none;
+    padding-right: 0;
+  }
+  .zones .class-row > * { grid-area: auto; }
   .zones .class-row__num {
-    align-self: center;
-    padding-top: 0;
-    font-family: var(--font-display);
-    font-size: 1.85rem;
-    line-height: 0.8;
-    letter-spacing: 0.02em;
-    color: var(--bone);
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    padding-top: 0.55em;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .zones .class-row__body {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
   }
   .zones .classes__intro {
     text-align: center;

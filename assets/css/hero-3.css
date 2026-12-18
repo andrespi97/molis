@@ -1,0 +1,232 @@
+/* ---------- Hero Molis 2.0 (grotesk limpia) ----------
+   «molis 2.0» enorme en Geist, qué es y dónde a su derecha con las fotos en
+   píldora, y el botón de la clase gratis. Entra una vez al cargar. */
+.hero3 {
+  --hero-sans: var(--font-hero);
+  --hero-mono: var(--font-ui);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* El vídeo llena la pantalla. El texto queda abajo, encima de la línea que corre. */
+  height: 100dvh;
+  min-height: 600px;
+  padding: 0;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--hero-sans);
+}
+@supports not (height: 100dvh) {
+  .hero3 { height: 100svh; }
+}
+.hero3__media { position: absolute; inset: 0; z-index: 0; background: var(--ink); }
+.hero3__media img,
+.hero3__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 42%;
+}
+.hero3__video { opacity: 0; transition: opacity 0.8s var(--ease); }
+.hero3__media.is-playing .hero3__video { opacity: 1; }
+.hero3__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-secondary) 62%, transparent) 0%,
+    color-mix(in srgb, var(--color-secondary) 22%, transparent) 34%,
+    color-mix(in srgb, var(--color-secondary) 18%, transparent) 68%,
+    color-mix(in srgb, var(--color-secondary) 48%, transparent) 100%
+  );
+}
+.hero3__stage {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: calc(var(--nav-h) + 28px);
+  padding-bottom: 52px;
+}
+.hero3__head {
+  display: grid;
+  grid-template-columns: auto minmax(280px, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 64px;
+  row-gap: 18px;
+  align-items: end;
+  justify-content: start;
+}
+.hero3__title { display: contents; font-weight: 400; }
+.hero3__name {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  font-family: var(--hero-sans);
+  font-weight: 600;
+  color: var(--bone);
+  font-size: min(11.4vw, 19vh);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  margin-left: -0.02em;
+  text-transform: uppercase;
+}
+.hero3__name sup {
+  position: relative;
+  top: 0.12em;
+  margin-left: 0.06em;
+  font-size: 0.3em;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  vertical-align: top;
+  color: var(--accent); /* el naranja de marca, un punto más oscuro para leerse sobre el hueso */
+}
+.hero3__what {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--hero-sans);
+  font-size: clamp(20px, 1.45vw, 26px);
+  line-height: 1.9;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+}
+.hero3__pair { white-space: nowrap; }
+.hero3__what > span:last-child {
+  display: block;
+  margin-top: 0.35em;
+  color: var(--bone-dim);
+}
+.hero3__pill {
+  display: inline-block;
+  width: 3.15em;
+  height: 1.28em;
+  margin: 0 0.16em 0 0.28em;
+  border-radius: 999px;
+  overflow: hidden;
+  vertical-align: middle;
+  clip-path: inset(0 50% 0 50% round 999px);
+  animation: hero3Pill 0.9s var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 90ms + 420ms);
+}
+.hero3__pill img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Píldora del hero: el botón de la página. El de «Clase gratis» del nav no la usa. */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: none;
+  height: 52px;
+  padding: 0 22px 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: transform 0.2s var(--ease), background-color 0.25s var(--ease);
+}
+.cta::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 0.3s var(--ease-out);
+}
+.cta:hover { transform: translateY(-2px); background: var(--accent-hover); color: var(--ink); }
+.cta:hover::before { transform: scale(1.5); }
+.cta:active { transform: scale(0.98); }
+.cta--icon {
+  width: 52px;
+  padding: 0;
+}
+.cta--icon::before { content: none; }
+.cta--icon svg { width: 22px; height: 22px; }
+.hero3__cta {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+}
+
+/* Línea que corre, pegada al borde de abajo, encima del vídeo. */
+.hero3 .ticker {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex: none;
+  color: var(--bone);
+  padding-block: 4px 10px;
+}
+
+/* Entrada única al cargar: el texto sube. */
+.hero3 [data-in] {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: hero3In 1s var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+}
+@keyframes hero3In { to { opacity: 1; transform: none; } }
+@keyframes hero3Pill { to { clip-path: inset(0 0 0 0 round 999px); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero3 [data-in], .hero3__pill { animation: none; opacity: 1; transform: none; clip-path: none; }
+}
+
+@media (max-width: 900px) {
+  .hero3__stage { padding-top: calc(var(--nav-h) + 16px); padding-bottom: 14px; }
+  .hero3__head { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 20px; }
+  .hero3__name, .hero3__what, .hero3__cta { grid-column: 1 / -1; grid-row: auto; margin-bottom: 0; }
+  .hero3__name { font-size: min(20vw, 16vh); }
+}
+@media (max-width: 640px) {
+  .hero3 .ticker { padding-block: 0 8px; }
+  .hero3__stage {
+    justify-content: flex-start;
+    padding-top: calc(var(--nav-h) + 8px);
+    padding-bottom: 14px;
+  }
+  .hero3__head {
+    flex: 1;
+    width: 100%;
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    row-gap: 16px;
+    text-align: center;
+  }
+  .hero3__name {
+    grid-row: 1;
+    align-self: start;
+    justify-self: center;
+    margin-left: 0;
+    font-size: 20vw;
+    text-align: center;
+  }
+  .hero3__what {
+    grid-row: 2;
+    align-self: end;
+    justify-self: stretch;
+    font-size: 24px;
+    line-height: 1.85;
+    text-align: center;
+  }
+  .hero3__cta {
+    grid-row: 3;
+    justify-self: stretch;
+    justify-content: center;
+  }
+}
+.hero3__nowrap { font-weight: inherit; white-space: nowrap; }

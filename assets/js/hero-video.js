@@ -5,9 +5,9 @@
 import { $, reduceMotion } from "./utils.js";
 
 export function initHeroVideo() {
-  const media = $(".hero2__media");
+  const media = $(".hero3__media") || $(".hero2__media");
   const video = media && $("video", media);
-  const hero = media && media.closest(".hero2");
+  const hero = media && media.closest(".hero3, .hero2");
   if (!video || !hero) return;
 
   const saveData = navigator.connection && navigator.connection.saveData;

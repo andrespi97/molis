@@ -12,7 +12,7 @@
   max-width: 40ch;
   font-size: 17px;
   line-height: 1.6;
-  color: #45413a;
+  color: var(--text);
 }
 .contact__info {
   display: grid;
@@ -54,7 +54,7 @@
   transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
 }
 .contact__ico { flex: none; }
-.contact__row:hover { background: #e4dfd4; color: var(--ink); }
+.contact__row:hover { background: var(--paper-hover); color: var(--ink); }
 .contact__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .page-centro .contact__actions {
   display: grid;
@@ -87,7 +87,7 @@
   transition: background-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.15s var(--ease);
 }
 .page-centro .contact__actions a.btn:hover {
-  background: #e4dfd4;
+  background: var(--paper-hover);
   color: var(--ink);
 }
 .page-centro .contact__actions a.btn:active { transform: scale(0.96); }
@@ -99,7 +99,7 @@
   background: var(--ink);
   color: var(--bone);
   border: 1px solid var(--ink);
-  box-shadow: 8px 8px 0 rgba(11, 11, 11, 0.08);
+  box-shadow: 8px 8px 0 color-mix(in srgb, var(--color-secondary) 8%, transparent);
 }
 .contact__card-kicker {
   margin-bottom: clamp(20px, 3vw, 36px);
@@ -132,24 +132,73 @@
   font-size: 11px;
   line-height: 1.7;
   letter-spacing: 0.04em;
-  color: #979186;
+  color: var(--muted-on-dark);
+}
+
+/* Molis 2.0: dirección y teléfono, cada uno en su card, acción a la derecha */
+.page-centro .contact__copy { max-width: none; }
+.page-centro .contact__lead { max-width: 42ch; }
+.page-centro .contact__board {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 36px;
+}
+.page-centro .contact__rowcard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 18px 18px 22px;
+  background: var(--paper);
+  border-radius: var(--r-card, 20px);
+}
+.page-centro .contact__kicker {
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.page-centro .contact__value {
+  font-size: 17px;
+  line-height: 1.4;
+}
+.page-centro .contact__number {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+}
+.page-centro .contact__iconbtns {
+  display: flex;
+  flex: none;
+  gap: 10px;
 }
 
 @media (max-width: 900px) {
   .page-centro .contact__actions .btn--ghost { display: none; }
 }
 @media (max-width: 640px) {
-  .page-centro .contact__copy { text-align: center; }
-  .page-centro .contact__lead { display: none; }
+  .page-centro .contact__copy { text-align: left; }
   .page-centro .contact .display { text-wrap: balance; }
   .page-centro .contact__board {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 10px;
-    row-gap: 12px;
-    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     margin-top: 22px;
   }
+  .page-centro .contact__rowcard {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+  }
+  .page-centro .contact__card-text { min-width: 0; }
+  .page-centro .contact__number { font-size: 1.65rem; }
+  .page-centro .contact__rowcard .cta { height: 48px; }
+  .page-centro .contact__iconbtns { justify-content: flex-end; }
   .page-centro .contact__info {
     display: contents;
     margin: 0;

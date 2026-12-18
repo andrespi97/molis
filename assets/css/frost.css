@@ -6,10 +6,10 @@
 
 .page-centro {
   --frost-blur: blur(24px) saturate(165%);
-  --frost-dark: rgba(16, 16, 16, 0.38);
-  --frost-light: rgba(242, 239, 232, 0.72);
-  --frost-edge: rgba(242, 239, 232, 0.2);
-  --frost-shine: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 24px 60px rgba(0, 0, 0, 0.28);
+  --frost-dark: color-mix(in srgb, var(--color-secondary) 38%, transparent);
+  --frost-light: color-mix(in srgb, var(--color-ground) 72%, transparent);
+  --frost-edge: color-mix(in srgb, var(--color-ground) 20%, transparent);
+  --frost-shine: inset 0 1px 0 color-mix(in srgb, white 16%, transparent), 0 24px 60px color-mix(in srgb, var(--color-secondary) 28%, transparent);
 }
 
 /* Foto de fondo común */
@@ -24,7 +24,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(11, 11, 11, 0.82), rgba(11, 11, 11, 0.55) 45%, rgba(11, 11, 11, 0.8));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-secondary) 82%, transparent), color-mix(in srgb, var(--color-secondary) 55%, transparent) 45%, color-mix(in srgb, var(--color-secondary) 80%, transparent));
 }
 
 /* Hero: ubicación */
@@ -39,7 +39,7 @@
 /* Tarifas */
 .frost-section { position: relative; overflow: hidden; isolation: isolate; }
 .frost-section > .wrap { position: relative; z-index: 1; }
-.page-centro .pricing__intro { color: #d6d1c6; }
+.page-centro .pricing__intro { color: var(--bone-dim); }
 .page-centro .plans {
   gap: 12px;
   background: none;
@@ -55,15 +55,19 @@
 .page-centro .plan:hover { background: rgba(28, 28, 28, 0.5); }
 .page-centro .plan--featured {
   background: var(--frost-light);
-  border-color: rgba(255, 255, 255, 0.5);
+  border-color: color-mix(in srgb, white 50%, transparent);
+  color: var(--ink);
+  /* La sección es oscura y reasigna --text a un hueso. Esta tarjeta es clara. */
+  --text: color-mix(in srgb, var(--color-secondary) 72%, var(--color-ground));
+  --muted: color-mix(in srgb, var(--color-secondary) 48%, var(--color-ground));
 }
 .page-centro .plan--featured:hover { background: rgba(246, 243, 237, 0.82); }
-.page-centro .plan ul { color: #ddd8cd; }
-.page-centro .plan--featured ul { color: #2e2b27; }
+.page-centro .plan ul { color: var(--bone-dim); }
+.page-centro .plan--featured ul { color: var(--text); }
 .page-centro .plan__head p,
-.page-centro .price small { color: #bdb7ab; }
+.page-centro .price small { color: var(--muted-on-dark); }
 .page-centro .plan--featured .plan__head p,
-.page-centro .plan--featured .price small { color: #3f3b35; }
+.page-centro .plan--featured .price small { color: var(--text); }
 .page-centro .extras {
   margin-top: 12px;
   padding: 0 20px;
@@ -75,8 +79,8 @@
 }
 .page-centro .extras li { border-color: var(--frost-edge); }
 .page-centro .extras li + li { padding-left: 20px; }
-.page-centro .extras span { color: #bdb7ab; }
-.page-centro .extras span small { color: #ddd8cd; }
+.page-centro .extras span { color: var(--muted-on-dark); }
+.page-centro .extras span small { color: var(--bone-dim); }
 
 /* Clase gratis: la tarjeta flota sobre una foto */
 .contact__visual {
@@ -86,7 +90,7 @@
   overflow: hidden;
   isolation: isolate;
 }
-.contact__visual .frost-bg::after { background: rgba(11, 11, 11, 0.35); }
+.contact__visual .frost-bg::after { background: color-mix(in srgb, var(--color-secondary) 35%, transparent); }
 .page-centro .contact__card {
   position: relative;
   z-index: 1;
@@ -96,7 +100,7 @@
   -webkit-backdrop-filter: var(--frost-blur);
   backdrop-filter: var(--frost-blur);
 }
-.page-centro .contact__card-note { color: #c9c3b7; border-color: var(--frost-edge); }
+.page-centro .contact__card-note { color: var(--bone-dim); border-color: var(--frost-edge); }
 
 /* Parallax del fondo de tarifas: al moverse la foto, cambia lo que se ve a través
    del cristal. La foto se amplía lo justo para que el desplazamiento no deje bordes. */
@@ -104,18 +108,21 @@
 
 /* Nav: cristal claro sobre la página y cristal oscuro mientras está sobre el hero */
 .page-centro .nav.is-stuck {
-  background: rgba(242, 239, 232, 0.74);
+  background: color-mix(in srgb, var(--color-ground) 74%, transparent);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
 }
+.page-centro .nav.is-on-dark:not(.is-stuck) { color: var(--bone); }
+.page-centro .nav.is-on-dark:not(.is-stuck) .nav__links a { color: var(--bone); }
+.page-centro .nav.is-on-dark:not(.is-stuck) .burger { border-color: var(--line-light); }
 .page-centro .nav.is-stuck.is-on-dark {
-  background: rgba(11, 11, 11, 0.36);
+  background: color-mix(in srgb, var(--color-secondary) 36%, transparent);
   border-bottom-color: var(--frost-edge);
   color: var(--bone);
 }
 .page-centro .nav.is-stuck.is-on-dark .nav__links a { color: var(--bone); }
-.page-centro .nav.is-stuck.is-on-dark .logo__tag { color: #cdc7ba; border-color: var(--line-light); }
-.page-centro .nav.is-stuck.is-on-dark .nav__sister { color: #cdc7ba; }
+.page-centro .nav.is-stuck.is-on-dark .logo__tag { color: var(--bone-dim); border-color: var(--line-light); }
+.page-centro .nav.is-stuck.is-on-dark .nav__sister { color: var(--bone-dim); }
 .page-centro .nav.is-stuck.is-on-dark .nav__sister:hover { color: var(--accent); }
 .page-centro .nav.is-stuck.is-on-dark .burger { border-color: var(--line-light); }
 .page-centro .nav.is-stuck.is-on-dark .nav__cta { --btn-bg: var(--bone); --btn-fg: var(--ink); border-color: var(--bone); }
@@ -123,7 +130,7 @@
 
 /* Barra fija de móvil en cristal oscuro */
 .page-centro .mobile-cta {
-  background: rgba(11, 11, 11, 0.5);
+  background: color-mix(in srgb, var(--color-secondary) 50%, transparent);
   border-top-color: var(--frost-edge);
   -webkit-backdrop-filter: var(--frost-blur);
   backdrop-filter: var(--frost-blur);
@@ -134,11 +141,11 @@
   .page-centro .hero2__where,
   .page-centro .plan,
   .page-centro .extras,
-  .page-centro .contact__card { background: rgba(11, 11, 11, 0.88); }
-  .page-centro .plan--featured { background: rgba(242, 239, 232, 0.96); }
-  .page-centro .nav.is-stuck { background: rgba(242, 239, 232, 0.95); }
+  .page-centro .contact__card { background: color-mix(in srgb, var(--color-secondary) 88%, transparent); }
+  .page-centro .plan--featured { background: color-mix(in srgb, var(--color-ground) 96%, transparent); }
+  .page-centro .nav.is-stuck { background: color-mix(in srgb, var(--color-ground) 95%, transparent); }
   .page-centro .nav.is-stuck.is-on-dark,
-  .page-centro .mobile-cta { background: rgba(11, 11, 11, 0.9); }
+  .page-centro .mobile-cta { background: color-mix(in srgb, var(--color-secondary) 90%, transparent); }
 }
 
 @media (max-width: 900px) {

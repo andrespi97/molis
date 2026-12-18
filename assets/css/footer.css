@@ -1,6 +1,6 @@
 /* ---------- Footer ---------- */
 .footer {
-  --muted: #979186;
+  --muted: var(--muted-on-dark);
   background: var(--ink);
   color: var(--bone);
   padding-top: clamp(56px, 7vw, 96px);
@@ -13,12 +13,12 @@
 }
 .logo--footer .logo__mark { width: 46px; height: 46px; }
 .logo--footer .logo__word { font-size: 34px; }
-.logo--footer .logo__tag { color: #979186; border-color: var(--line-light); }
+.logo--footer .logo__tag { color: var(--muted-on-dark); border-color: var(--line-light); }
 .footer__brand p {
   margin-top: 18px;
   font-size: 15px;
   line-height: 1.55;
-  color: #a9a398;
+  color: var(--muted-on-dark);
 }
 .footer__social { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 22px; }
 .footer__social a {
@@ -29,7 +29,7 @@
   font-size: 10.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #c6c0b4;
+  color: var(--bone-dim);
 }
 .footer__social svg { flex: none; }
 .footer__social a:hover { color: var(--accent); }
@@ -47,7 +47,7 @@
   display: block;
   font-size: 14.5px;
   line-height: 1.7;
-  color: #c6c0b4;
+  color: var(--bone-dim);
 }
 .footer__col a { width: fit-content; }
 .footer__col a:hover { color: var(--accent); }
@@ -104,9 +104,8 @@
   border-top: 1px solid var(--line-light);
   gap: 8px;
 }
-.mobile-cta .glossy-btn {
+.mobile-cta .cta {
   flex: 1 1 0;
-  width: auto;
   min-width: 0;
   height: 52px;
 }
