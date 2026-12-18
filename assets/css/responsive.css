@@ -178,7 +178,7 @@
 
   .nav__cta { display: none; }
   .nav .logo__word { font-size: 24px; }
-  .nav .logo__mark { width: 56px; height: 56px; }
+  .nav .logo__mark { width: 44px; height: 44px; } /* igual que .burger */
 
   .hero__side { padding: 14px 14px 20px; }
   .hero__name { font-size: clamp(2.1rem, 9.6vw, 3rem); }
