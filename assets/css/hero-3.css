@@ -16,7 +16,9 @@
      (con 100dvh acababa sobre la barra y asomaba la sección siguiente). */
   height: 100lvh;
   min-height: 600px;
-  padding: 0;
+  /* Hueco abajo = lo que tapa la barra de Safari (0 en escritorio) + zona del indicador de inicio.
+     El fondo llega al borde; la marquesina y el botón quedan por encima de la barra. */
+  padding: 0 0 calc((100lvh - 100svh) + env(safe-area-inset-bottom));
   background: var(--ink);
   color: var(--bone);
   font-family: var(--hero-sans);
@@ -57,8 +59,7 @@
   flex-direction: column;
   justify-content: flex-end;
   padding-top: calc(var(--nav-h) + 28px);
-  /* (100lvh - 100svh) = lo que ocupa la barra de Safari; 0 en escritorio. Así el texto no queda tapado. */
-  padding-bottom: calc(52px + (100lvh - 100svh));
+  padding-bottom: 52px;
 }
 .hero3__head {
   display: grid;
@@ -190,7 +191,7 @@
 }
 
 @media (max-width: 900px) {
-  .hero3__stage { padding-top: calc(var(--nav-h) + 16px); padding-bottom: calc(14px + (100lvh - 100svh)); }
+  .hero3__stage { padding-top: calc(var(--nav-h) + 16px); padding-bottom: 14px; }
   .hero3__head { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 20px; }
   .hero3__name, .hero3__what, .hero3__cta { grid-column: 1 / -1; grid-row: auto; margin-bottom: 0; }
   .hero3__name { font-size: min(20vw, 16vh); }
@@ -200,7 +201,7 @@
   .hero3__stage {
     justify-content: flex-start;
     padding-top: calc(var(--nav-h) + 8px);
-    padding-bottom: calc(14px + (100lvh - 100svh));
+    padding-bottom: 14px;
   }
   .hero3__head {
     flex: 1;
