@@ -39,7 +39,7 @@
   --line: color-mix(in srgb, var(--color-secondary) 16%, transparent);
   --line-light: color-mix(in srgb, var(--color-ground) 18%, transparent);
 
-  --nav-h: 78px;
+  --nav-h: calc(78px + env(safe-area-inset-top));
   --gutter: clamp(20px, 4vw, 60px);
   --max: 1560px;
   --pad: clamp(72px, 9.5vw, 148px);

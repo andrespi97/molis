@@ -14,7 +14,7 @@
 }
 
 @media (max-width: 1024px) {
-  :root { --nav-h: 70px; }
+  :root { --nav-h: calc(70px + env(safe-area-inset-top)); }
 
   .hero__name { font-size: clamp(2.8rem, 7.8vw, 5.8rem); }
   .hero__desc { max-width: 30ch; }
